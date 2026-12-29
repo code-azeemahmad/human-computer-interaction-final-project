@@ -12,7 +12,7 @@ import { Alert } from './States'
 const ITEM =
   'flex h-12 items-center gap-2 rounded-control px-4 font-semibold hover:bg-gentian-tint aria-[current=page]:bg-gentian-tint aria-[current=page]:text-gentian'
 
-function SignOutDialog({ onClose }: { onClose: () => void }) {
+function SignOutDialog({ note, onClose }: { note: string; onClose: () => void }) {
   const queryClient = useQueryClient()
   const navigate = useNavigate()
   const [error, setError] = useState('')
@@ -33,7 +33,7 @@ function SignOutDialog({ onClose }: { onClose: () => void }) {
 
   return (
     <Dialog title="Sign out?" onClose={onClose}>
-      <p className="mb-6">Your cart stays on this device.</p>
+      <p className="mb-6">{note}</p>
       {error && <Alert>{error}</Alert>}
       <div className="flex justify-end gap-3">
         <Button variant="outline" onClick={onClose}>
@@ -123,7 +123,12 @@ export function TopBar() {
           )}
         </nav>
       </div>
-      {isSigningOut && <SignOutDialog onClose={() => setIsSigningOut(false)} />}
+      {isSigningOut && (
+        <SignOutDialog
+          note={isPharmacist ? 'Decisions you made are saved.' : 'Your cart stays on this device.'}
+          onClose={() => setIsSigningOut(false)}
+        />
+      )}
     </header>
   )
 }

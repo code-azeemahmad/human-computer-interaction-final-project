@@ -130,6 +130,17 @@ describe('S6 Sign in', () => {
 })
 
 describe('S7 Prescription review', () => {
+  test('sign-out question does not mention a cart, because a pharmacist has none', async () => {
+    mockApi({
+      'GET /auth/me': { user: pharmacist },
+      'GET /pharmacist/orders': { items: [], counts: {} },
+    })
+    const user = openApp('/review')
+    await user.click(await screen.findByRole('button', { name: /Sign out/ }))
+    expect(screen.getByRole('dialog')).toHaveTextContent('Decisions you made are saved.')
+    expect(screen.getByRole('dialog')).not.toHaveTextContent(/cart/)
+  })
+
   const waiting = makeOrder({
     status: 'awaiting_review',
     items: [{ medicine: amoxicillin, quantity: 1, price_paisa: 6000 }],

@@ -73,6 +73,13 @@ test('prescription order: guest, wrong file, approval and delivery', async ({ pa
   await page.reload()
   await expect(page.getByRole('heading', { name: number })).toContainText('Out for delivery')
   await expect(page.getByRole('button', { name: `Cancel order ${number}` })).toHaveCount(0)
+
+  await pharmacist.getByRole('button', { name: /^On the way/ }).click()
+  await pharmacist.getByRole('button', { name: number }).click()
+  await pharmacist.getByRole('button', { name: 'Mark as delivered' }).click()
+  await expect(pharmacist.getByText(`${number} is delivered.`)).toBeVisible()
+  await page.reload()
+  await expect(page.getByRole('heading', { name: number })).toContainText('Delivered')
 })
 
 test('refused prescription: the customer sees the reason', async ({ page, browser }) => {
