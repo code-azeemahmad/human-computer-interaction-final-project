@@ -24,7 +24,7 @@
   "responses": {
     "search": {
       "label": "Results appear after typing",
-      "seconds": 0.31
+      "seconds": 0.32
     },
     "cart": {
       "label": "S3 opens with checked prices",
@@ -32,15 +32,15 @@
     },
     "checkout": {
       "label": "S4 opens",
-      "seconds": 0.08
+      "seconds": 0.09
     },
     "orders": {
       "label": "S5 opens with orders",
-      "seconds": 0.14
+      "seconds": 0.09
     },
     "place": {
       "label": "Order is saved and S5 confirms it",
-      "seconds": 0.22
+      "seconds": 0.24
     }
   },
   "task": "A signed-in customer orders 2 packs of paracetamol 500 mg again, delivered to the usual address.",

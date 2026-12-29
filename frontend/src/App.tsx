@@ -1,4 +1,4 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { MutationCache, QueryCache, QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { useEffect } from 'react'
 import { Route, Routes, useLocation } from 'react-router'
 import { ErrorBoundary } from './components/ErrorBoundary'
@@ -19,8 +19,18 @@ import { SignIn } from './screens/SignIn'
 const shouldRetry = (failures: number, error: Error) =>
   failures < 1 && !(error instanceof ApiError && error.status >= 400 && error.status < 500)
 
-export const createQueryClient = () =>
-  new QueryClient({ defaultOptions: { queries: { retry: shouldRetry } } })
+export function createQueryClient(): QueryClient {
+  // The session can end while the site is open. Then the site has to stop looking signed in.
+  const onError = (error: Error) => {
+    if (error instanceof ApiError && error.status === 401) client.setQueryData(['me'], null)
+  }
+  const client = new QueryClient({
+    queryCache: new QueryCache({ onError }),
+    mutationCache: new MutationCache({ onError }),
+    defaultOptions: { queries: { retry: shouldRetry } },
+  })
+  return client
+}
 
 function ScrollToTop() {
   const { pathname } = useLocation()

@@ -9,6 +9,7 @@ import { Empty, Loading, LoadError } from '../components/States'
 import { PrescriptionTag, StockText } from '../components/Tags'
 import { api, ApiError } from '../lib/api'
 import { useCart } from '../lib/cart'
+import { useFocusAfterSwap } from '../lib/focus'
 import { count, fullName, money } from '../lib/format'
 import { useCanOrder } from '../lib/session'
 import type { MedicineDetails as Details } from '../lib/types'
@@ -20,6 +21,12 @@ function AddToCart({ medicine }: { medicine: Details }) {
   const inCart = quantityOf(medicine.id)
   const [wanted, setWanted] = useState(1)
   const canOrder = useCanOrder()
+  const { box, follow } = useFocusAfterSwap(inCart > 0)
+
+  function change(quantity: number) {
+    follow()
+    setQuantity(medicine.id, quantity)
+  }
 
   if (medicine.stock === 0) {
     return (
@@ -32,21 +39,23 @@ function AddToCart({ medicine }: { medicine: Details }) {
   if (!canOrder) return null
   if (inCart > 0) {
     return (
-      <div className="flex flex-wrap items-center gap-4">
+      <div ref={box} className="flex flex-wrap items-center gap-4">
         <p role="status" className="font-semibold text-success">
           {count(inCart, 'pack')} in your cart
         </p>
-        <ButtonLink to="/cart">View cart</ButtonLink>
-        <Button variant="quiet" onClick={() => setQuantity(medicine.id, 0)}>
+        <ButtonLink to="/cart" data-next-focus>
+          View cart
+        </ButtonLink>
+        <Button variant="quiet" onClick={() => change(0)}>
           Remove from cart
         </Button>
       </div>
     )
   }
   return (
-    <div className="flex flex-wrap items-center gap-4">
+    <div ref={box} className="flex flex-wrap items-center gap-4">
       <QuantityPicker medicine={medicine} quantity={wanted} onChange={setWanted} />
-      <Button onClick={() => setQuantity(medicine.id, wanted)}>Add to cart</Button>
+      <Button onClick={() => change(wanted)}>Add to cart</Button>
     </div>
   )
 }

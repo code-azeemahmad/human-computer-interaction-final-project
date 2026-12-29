@@ -1,0 +1,385 @@
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../frontend/node_modules/@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2");
+  font-weight: 200 800;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../frontend/node_modules/@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-italic.woff2");
+  font-weight: 200 800;
+  font-style: italic;
+}
+@page {
+  size: A4;
+  margin: 18mm 18mm 20mm;
+  @bottom-left {
+    content: "Gentian Pharmacy, CS 301 HCI project";
+    font: 8.5pt "Atkinson Hyperlegible Next";
+    color: #5a556b;
+  }
+  @bottom-right {
+    content: counter(page);
+    font: 8.5pt "Atkinson Hyperlegible Next";
+    color: #5a556b;
+  }
+}
+@page wide {
+  size: A4 landscape;
+  margin: 14mm 16mm 16mm;
+}
+@page first {
+  @bottom-left {
+    content: "";
+  }
+  @bottom-right {
+    content: "";
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    10.5pt/1.5 "Atkinson Hyperlegible Next",
+    sans-serif;
+  color: #1d1a2b;
+  print-color-adjust: exact;
+}
+section {
+  break-before: page;
+}
+.wide {
+  page: wide;
+}
+.title-page {
+  page: first;
+  break-before: auto;
+}
+h1 {
+  font-size: 34pt;
+  line-height: 1.1;
+  margin: 0;
+  color: #4b2a85;
+}
+h2 {
+  font-size: 19pt;
+  line-height: 1.25;
+  margin: 0 0 4mm;
+  color: #4b2a85;
+}
+h2.plain {
+  font-size: 13pt;
+  margin: 9mm 0 2mm;
+}
+h3 {
+  font-size: 13pt;
+  line-height: 1.3;
+  margin: 6mm 0 2mm;
+}
+h4 {
+  font-size: 10.5pt;
+  margin: 4mm 0 1mm;
+}
+h2,
+h3,
+h4 {
+  break-after: avoid;
+}
+h2 + h3,
+section > h3:first-child,
+article > h3:first-child {
+  margin-top: 0;
+}
+p {
+  margin: 0 0 3mm;
+  orphans: 3;
+  widows: 3;
+}
+ul,
+ol {
+  margin: 0 0 3mm;
+  padding-left: 5.5mm;
+}
+li {
+  margin-bottom: 1mm;
+  break-inside: avoid;
+}
+a {
+  color: #4b2a85;
+}
+mark {
+  background: #ffe58a;
+  padding: 0 1mm;
+}
+code,
+pre {
+  font:
+    9.5pt/1.5 "DejaVu Sans Mono",
+    monospace;
+}
+pre {
+  background: #f6f5fa;
+  padding: 3mm 4mm;
+  border-radius: 2mm;
+  margin: 0 0 3mm;
+  break-inside: avoid;
+}
+
+.logo {
+  width: 18mm;
+  margin: 22mm 0 6mm;
+  display: block;
+}
+.subtitle {
+  font-size: 15pt;
+  margin: 2mm 0 10mm;
+}
+.contents {
+  columns: 2;
+  column-gap: 10mm;
+}
+.contents a {
+  color: inherit;
+  text-decoration: none;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 4mm;
+  font-size: 9.5pt;
+  line-height: 1.4;
+}
+thead {
+  display: table-header-group;
+}
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 1.7mm 2mm;
+  border-bottom: 0.25mm solid #d8d4e3;
+}
+thead th {
+  background: #ede8f7;
+  border-bottom: 0.4mm solid #4b2a85;
+}
+tr {
+  break-inside: avoid;
+}
+tfoot {
+  display: table-row-group;
+}
+tfoot td {
+  font-weight: 700;
+  border-top: 0.4mm solid #1d1a2b;
+}
+.facts th {
+  width: 38mm;
+}
+.named td:first-child,
+.functions td:nth-child(-n + 2) {
+  font-weight: 600;
+}
+.small {
+  font-size: 8.5pt;
+}
+.small th,
+.small td {
+  padding: 1.1mm 1.5mm;
+}
+.navigation td:first-child {
+  width: 47mm;
+}
+.klm {
+  font-size: 8pt;
+}
+.klm.small th,
+.klm.small td {
+  padding: 0.75mm 1mm;
+}
+.klm td:nth-child(2),
+.klm td:last-child,
+.klm th:last-child {
+  white-space: nowrap;
+}
+.klm td:last-child,
+.klm th:last-child {
+  text-align: right;
+}
+
+.persona,
+.task-root {
+  background: #f6f5fa;
+  border-radius: 2mm;
+  padding: 4mm;
+  break-inside: avoid;
+}
+.persona p:last-child,
+.task-root {
+  margin-bottom: 0;
+}
+.task-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0 5mm;
+  margin: 0 0 4mm;
+  padding-left: 4mm;
+  border-left: 0.5mm solid #4b2a85;
+}
+.task-steps div {
+  break-inside: avoid;
+}
+.task-steps ul {
+  list-style: none;
+  padding: 0;
+  font-size: 9pt;
+  line-height: 1.4;
+}
+.task-steps li {
+  margin-bottom: 0.5mm;
+}
+.plan {
+  margin: 0 0 1mm;
+  font-size: 9pt;
+  color: #5a556b;
+}
+
+.diagram svg {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  font-family: inherit;
+}
+.map svg {
+  width: 250mm;
+}
+.flow svg {
+  height: 152mm;
+}
+figure {
+  margin: 0 0 5mm;
+  break-inside: avoid;
+}
+figcaption {
+  font-size: 9pt;
+  line-height: 1.4;
+  margin-top: 1.5mm;
+}
+figure img,
+.wireframe svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0.25mm solid #d8d4e3;
+}
+.wireframe svg {
+  font-family: inherit;
+}
+.wireframe {
+  width: 150mm;
+  margin: 0 auto 6mm;
+}
+.wide .small td:nth-child(3) {
+  white-space: nowrap;
+}
+
+.screen {
+  break-before: page;
+}
+#s7 > .screen:first-of-type {
+  break-before: auto;
+}
+.screen > .main {
+  display: block;
+  width: 165mm;
+  margin: 0 auto 4mm;
+  border: 0.25mm solid #d8d4e3;
+}
+.full > .main {
+  width: 118mm;
+}
+.two-pages .states {
+  break-before: page;
+}
+.screen .states figure {
+  margin-bottom: 3mm;
+}
+#s7 > p {
+  margin-bottom: 4mm;
+}
+.states,
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 5mm;
+}
+.principles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0 5mm;
+}
+.phones {
+  display: grid;
+  grid-template-columns: 48mm 48mm;
+  gap: 8mm;
+}
+
+.colours {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2mm 4mm;
+  font-size: 8.5pt;
+  line-height: 1.35;
+}
+.colours li {
+  display: flex;
+  gap: 2mm;
+  margin: 0;
+}
+.swatch {
+  flex: none;
+  width: 10mm;
+  height: 10mm;
+  border-radius: 1.5mm;
+  border: 0.25mm solid #7d778f;
+}
+.pairs {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1mm 4mm;
+  font-size: 8.5pt;
+}
+.pair {
+  padding: 0.8mm 2mm;
+  border-radius: 1mm;
+  border: 0.25mm solid #d8d4e3;
+}
+.type-samples p {
+  margin: 0 0 1mm;
+}
+.crop {
+  position: relative;
+  overflow: hidden;
+  border: 0.25mm solid #d8d4e3;
+  border-radius: 1.5mm;
+}
+.principle .crop img {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  border: 0;
+}
+
+.pair-of-tables {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5mm;
+  align-items: start;
+}

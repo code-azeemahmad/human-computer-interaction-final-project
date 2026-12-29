@@ -132,6 +132,10 @@ export const SHOTS = {
   },
   'S3-empty': { path: '/cart' },
   'S4-checkout': { path: '/checkout', before: (page) => customerWithCart(page, ...BOTH) },
+  'S4-no-prescription': {
+    path: '/checkout',
+    before: (page) => customerWithCart(page, [PARACETAMOL, 2]),
+  },
   'S4-wrong-file': {
     path: '/checkout',
     before: (page) => customerWithCart(page, ...BOTH),

@@ -12,6 +12,8 @@ import { Alert } from './States'
 const ITEM =
   'flex h-12 items-center gap-2 rounded-control px-4 font-semibold hover:bg-gentian-tint aria-[current=page]:bg-gentian-tint aria-[current=page]:text-gentian'
 
+const PUBLIC_DATA = new Set<unknown>(['me', 'medicines', 'medicine'])
+
 function SignOutDialog({ note, onClose }: { note: string; onClose: () => void }) {
   const queryClient = useQueryClient()
   const navigate = useNavigate()
@@ -27,8 +29,8 @@ function SignOutDialog({ note, onClose }: { note: string; onClose: () => void })
     onClose()
     await navigate('/')
     queryClient.setQueryData(['me'], null)
-    queryClient.removeQueries({ queryKey: ['orders'] })
-    queryClient.removeQueries({ queryKey: ['queue'] })
+    // The next person on this device must not see this person's orders or address.
+    queryClient.removeQueries({ predicate: ({ queryKey }) => !PUBLIC_DATA.has(queryKey[0]) })
   }
 
   return (
@@ -56,7 +58,10 @@ function CartLink() {
     <Link to="/cart" className={ITEM} aria-current={isCurrent ? 'page' : undefined}>
       <ShoppingCart size={20} aria-hidden />
       Cart
-      <span className="min-w-7 rounded-control bg-gentian px-2 text-center text-small leading-6 font-semibold text-surface tabular-nums">
+      <span
+        aria-live="polite"
+        className="min-w-7 rounded-control bg-gentian px-2 text-center text-small leading-6 font-semibold text-surface tabular-nums"
+      >
         {packs} <span className="sr-only">{packs === 1 ? 'pack' : 'packs'}</span>
       </span>
     </Link>

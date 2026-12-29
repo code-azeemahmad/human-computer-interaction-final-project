@@ -12,6 +12,14 @@ from app.schemas import MedicineDetails, MedicineList, MedicineOut
 
 router = APIRouter(prefix="/api/medicines", tags=["F1 search", "F2 details"])
 
+SEARCHED = (
+    Medicine.name,
+    Medicine.strength,
+    func.replace(Medicine.strength, " ", ""),
+    Medicine.form,
+    Medicine.category,
+)
+
 
 @router.get("", response_model=MedicineList)
 def list_medicines(
@@ -22,13 +30,9 @@ def list_medicines(
     no_prescription: bool = False,
 ):
     query = select(Medicine).order_by(Medicine.name, Medicine.price_paisa)
-    if text := q.strip():
-        query = query.where(
-            or_(
-                Medicine.name.icontains(text, autoescape=True),
-                Medicine.category.icontains(text, autoescape=True),
-            )
-        )
+    # Every word has to match somewhere, so "paracetamol 500 mg" and "500mg" both work.
+    for word in q.split():
+        query = query.where(or_(*(c.icontains(word, autoescape=True) for c in SEARCHED)))
     if category:
         query = query.where(Medicine.category == category)
     if in_stock:

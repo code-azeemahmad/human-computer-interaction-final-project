@@ -6,6 +6,12 @@ def test_search_matches_part_of_a_name_in_any_case(client):
     assert {item["slug"] for item in items} == {"paracetamol-500", "paracetamol-120"}
 
 
+@pytest.mark.parametrize("query", ["Paracetamol 500 mg", "paracetamol 500mg", "500 para tablet"])
+def test_search_by_name_and_strength(client, query):
+    items = client.get("/api/medicines", params={"q": query}).json()["items"]
+    assert [item["slug"] for item in items] == ["paracetamol-500"]
+
+
 @pytest.mark.parametrize("query", ["%", "_", "zzzz"])
 def test_search_without_match_is_empty(client, query):
     assert client.get("/api/medicines", params={"q": query}).json()["items"] == []

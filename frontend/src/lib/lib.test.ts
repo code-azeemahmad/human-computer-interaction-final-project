@@ -50,7 +50,7 @@ describe('format', () => {
 
 describe('safeNext', () => {
   test('keeps paths inside the site', () => expect(safeNext('/orders?a=1')).toBe('/orders?a=1'))
-  test.each([null, '', 'https://x.pk', '//x.pk', '/\\x.pk'])('refuses %s', (next) =>
+  test.each([null, '', 'https://x.pk', '//x.pk', '/\\x.pk', '/\t/x.pk'])('refuses %s', (next) =>
     expect(safeNext(next)).toBeNull(),
   )
 })

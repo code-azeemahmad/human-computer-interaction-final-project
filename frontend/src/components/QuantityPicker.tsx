@@ -37,6 +37,7 @@ export function QuantityPicker({
       <button
         type="button"
         className={BUTTON}
+        data-next-focus
         aria-label={`One more ${name}`}
         disabled={quantity >= most}
         onClick={() => onChange(quantity + 1)}

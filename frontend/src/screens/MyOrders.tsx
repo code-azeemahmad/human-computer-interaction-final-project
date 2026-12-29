@@ -155,12 +155,14 @@ export function MyOrders() {
     queryFn: api.orders,
   })
   const placed = data?.find((order) => String(order.id) === params.get('placed'))
+  // The address keeps the order number, also after the order was cancelled or sent.
+  const isNew = placed?.status === 'awaiting_review' || placed?.status === 'confirmed'
 
   return (
     <Screen id="S5" title="My orders" trail={[{ label: 'Shop', to: '/' }]}>
       {isPending && <Loading>Loading your orders</Loading>}
       {error && <LoadError error={error} onRetry={refetch} />}
-      {placed && <PlacedNotice order={placed} />}
+      {placed && isNew && <PlacedNotice order={placed} />}
       {data?.length === 0 && (
         <Empty title="No orders yet">
           <p>Your orders and their progress will show here.</p>

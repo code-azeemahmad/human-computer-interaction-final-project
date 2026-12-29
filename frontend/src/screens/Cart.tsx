@@ -15,7 +15,7 @@ import { fullName, money, problemText } from '../lib/format'
 import type { CartLine, CheckedCart } from '../lib/types'
 
 function Line({ line }: { line: CartLine }) {
-  const { setQuantity } = useCart()
+  const { quantityOf, setQuantity } = useCart()
   const { medicine } = line
   const name = medicine ? fullName(medicine) : 'Unknown medicine'
   const problem = problemText(line)
@@ -44,7 +44,7 @@ function Line({ line }: { line: CartLine }) {
       {medicine && medicine.stock > 0 && (
         <QuantityPicker
           medicine={medicine}
-          quantity={line.quantity}
+          quantity={quantityOf(medicine.id)}
           onChange={(quantity) => setQuantity(medicine.id, quantity)}
         />
       )}

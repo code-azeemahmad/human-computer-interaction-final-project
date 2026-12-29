@@ -124,6 +124,18 @@ test('stock runs out: checkout sends the customer to fix the cart', async ({ pag
   await expectScreen(page, 'S3')
 })
 
+test('closing a dialog gives the focus back to the button that opened it', async ({ page }) => {
+  await registerCustomer(page)
+  await page.goto('/')
+  const opener = page.getByRole('button', { name: /^Sign out/ })
+  await opener.focus()
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('dialog')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await expect(opener).toBeFocused()
+})
+
 test('order again uses the saved details and needs one click', async ({ page }) => {
   await registerCustomer(page)
   await fillCart(page, 'paracetamol-500-mg-tablet', 2)

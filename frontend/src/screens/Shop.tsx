@@ -10,6 +10,7 @@ import { Empty, LoadError } from '../components/States'
 import { PrescriptionTag, StockText } from '../components/Tags'
 import { api, type MedicineFilters } from '../lib/api'
 import { useCart } from '../lib/cart'
+import { useFocusAfterSwap } from '../lib/focus'
 import { count, fullName, money } from '../lib/format'
 import { useCanOrder } from '../lib/session'
 import type { Medicine, MedicineList } from '../lib/types'
@@ -72,25 +73,29 @@ function SearchBox({ value, onSearch }: { value: string; onSearch: (q: string) =
 function CartControl({ medicine }: { medicine: Medicine }) {
   const { quantityOf, setQuantity } = useCart()
   const quantity = quantityOf(medicine.id)
-  if (quantity > 0) {
-    return (
-      <QuantityPicker
-        medicine={medicine}
-        quantity={quantity}
-        smallest={0}
-        onChange={(next) => setQuantity(medicine.id, next)}
-      />
-    )
+  const { box, follow } = useFocusAfterSwap(quantity > 0)
+
+  function change(next: number) {
+    if (next === 0 || quantity === 0) follow()
+    setQuantity(medicine.id, next)
   }
+
   return (
-    <Button
-      size="small"
-      disabled={medicine.stock === 0}
-      aria-label={`Add to cart: ${fullName(medicine)}`}
-      onClick={() => setQuantity(medicine.id, 1)}
-    >
-      Add to cart
-    </Button>
+    <div ref={box}>
+      {quantity > 0 ? (
+        <QuantityPicker medicine={medicine} quantity={quantity} smallest={0} onChange={change} />
+      ) : (
+        <Button
+          size="small"
+          data-next-focus
+          disabled={medicine.stock === 0}
+          aria-label={`Add to cart: ${fullName(medicine)}`}
+          onClick={() => change(1)}
+        >
+          Add to cart
+        </Button>
+      )}
+    </div>
   )
 }
 

@@ -53,11 +53,10 @@ def sign_in(data: SignInIn, request: Request, response: Response, db: Db):
     limiter = request.app.state.sign_in_limiter
     host = request.client.host if request.client else "unknown"
     key = f"{host}|{data.email}"
-    limiter.check(key)
+    limiter.count_attempt(key)
 
     user = db.scalar(select(User).where(User.email == data.email))
     if not verify_password(user.password_hash if user else None, data.password):
-        limiter.record_failure(key)
         raise AppError(401, "WRONG_DETAILS", "The email or password is not correct.")
     limiter.clear(key)
     _start_session(request, response, db, user)

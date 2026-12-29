@@ -60,7 +60,7 @@
     {"on": "S4", "control": "Change details", "type": "Button", "opens": "S4", "condition": "Saved details exist; the fields open", "back": "Back to cart", "as": "customer", "cart": true},
     {"on": "S4", "control": "Place order", "type": "Button", "opens": "S5", "condition": "Details and prescription are complete", "back": "Shop in trail", "as": "customer", "cart": true},
     {"on": "S4", "control": "Open cart", "type": "Link", "opens": "S3", "condition": "Stock ran out while ordering", "back": "Go to checkout", "as": "customer"},
-    {"on": "S4", "control": "Fix in cart", "type": "Button", "opens": "S3", "condition": "A repeated medicine is out of stock or over the limit", "back": "Browser back", "as": "customer"},
+    {"on": "S4", "control": "Fix in cart", "type": "Link", "opens": "S3", "condition": "A repeated medicine is out of stock or over the limit", "back": "Browser back", "as": "customer"},
     {"on": "S4", "control": "Find a medicine", "type": "Link", "opens": "S1", "condition": "Cart is empty", "back": "Browser back", "as": "customer"},
     {"on": "S5", "control": "Shop", "type": "Trail link", "opens": "S1", "condition": "None", "back": "Browser back", "as": "customer"},
     {"on": "S5", "control": "Details of order GP-1003", "type": "Button", "opens": "S5", "condition": "None; opens the order in place", "back": "Same button", "as": "customer"},

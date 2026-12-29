@@ -43,7 +43,14 @@ def app(tmp_path: Path):
                     role="pharmacist",
                 ),
                 make_medicine("paracetamol-500", "Paracetamol", 3000, stock=10),
-                make_medicine("paracetamol-120", "Paracetamol", 9000, stock=5, form="Syrup"),
+                make_medicine(
+                    "paracetamol-120",
+                    "Paracetamol",
+                    9000,
+                    stock=5,
+                    strength="120 mg / 5 ml",
+                    form="Syrup",
+                ),
                 make_medicine(
                     "amoxicillin-500",
                     "Amoxicillin",

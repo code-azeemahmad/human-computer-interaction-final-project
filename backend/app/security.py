@@ -38,26 +38,25 @@ def hash_token(token: str) -> str:
 
 
 class SignInLimiter:
-    """Counts failed sign-ins per address and email. Kept in memory: one server process."""
+    """Counts sign-in attempts per address and email. Kept in memory: one server process."""
 
     def __init__(self) -> None:
-        self._failures: dict[str, tuple[float, ...]] = {}
+        self._attempts: dict[str, tuple[float, ...]] = {}
         self._lock = threading.Lock()
 
     def _recent(self, key: str) -> tuple[float, ...]:
         oldest = time.monotonic() - SIGN_IN_WINDOW.total_seconds()
-        return tuple(at for at in self._failures.get(key, ()) if at > oldest)
+        return tuple(at for at in self._attempts.get(key, ()) if at > oldest)
 
-    def check(self, key: str) -> None:
+    def count_attempt(self, key: str) -> None:
+        """Count before the slow password check, so attempts sent together all count."""
         with self._lock:
-            if len(self._recent(key)) >= MAX_FAILED_SIGN_INS:
+            recent = self._recent(key)
+            if len(recent) >= MAX_FAILED_SIGN_INS:
                 message = "Too many attempts. Wait 15 minutes, then try again."
                 raise AppError(429, "TOO_MANY_ATTEMPTS", message)
-
-    def record_failure(self, key: str) -> None:
-        with self._lock:
-            self._failures[key] = (*self._recent(key), time.monotonic())
+            self._attempts[key] = (*recent, time.monotonic())
 
     def clear(self, key: str) -> None:
         with self._lock:
-            self._failures.pop(key, None)
+            self._attempts.pop(key, None)

@@ -1,4 +1,9 @@
+from concurrent.futures import ThreadPoolExecutor
+
 from conftest import PASSWORD
+
+from app.errors import AppError
+from app.security import SignInLimiter
 
 
 def test_register_creates_customer_and_signs_in(client):
@@ -72,3 +77,18 @@ def test_session_cookie_is_http_only(client):
     cookie = response.headers["set-cookie"].lower()
     assert "httponly" in cookie
     assert "samesite=lax" in cookie
+
+
+def test_attempts_sent_together_all_count():
+    limiter = SignInLimiter()
+
+    def attempt(_: int) -> bool:
+        try:
+            limiter.count_attempt("host|a@example.com")
+        except AppError:
+            return False
+        return True
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        allowed = sum(pool.map(attempt, range(40)))
+    assert allowed == 5

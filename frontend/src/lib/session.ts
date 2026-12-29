@@ -8,7 +8,7 @@ export const useCanOrder = () => useUser().data?.role !== 'pharmacist'
 
 /** Only paths inside this site, so a crafted link cannot send people elsewhere after sign-in. */
 export function safeNext(next: string | null): string | null {
-  return next && /^\/(?![/\\])/.test(next) ? next : null
+  return next && /^\/(?![/\\])[^\t\r\n]*$/.test(next) ? next : null
 }
 
 export const signInPath = (next: string) => `/sign-in?next=${encodeURIComponent(next)}`

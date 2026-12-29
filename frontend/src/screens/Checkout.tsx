@@ -113,6 +113,7 @@ interface CheckoutFormProps {
 function CheckoutForm({ cart, source, saved }: CheckoutFormProps) {
   const { data: user } = useUser()
   const { clear } = useCart()
+  const fillCart = useFillCart(source)
   const navigate = useNavigate()
   const queryClient = useQueryClient()
   const form = useRef<HTMLFormElement>(null)
@@ -177,7 +178,7 @@ function CheckoutForm({ cart, source, saved }: CheckoutFormProps) {
           <Alert>
             {order.error.message}{' '}
             {isCartChanged && (
-              <Link to="/cart" className="font-semibold underline">
+              <Link to="/cart" className="font-semibold underline" onClick={fillCart}>
                 Open cart
               </Link>
             )}
@@ -194,17 +195,18 @@ function CheckoutForm({ cart, source, saved }: CheckoutFormProps) {
   )
 }
 
+/** A repeated order is not in the cart yet, so it is copied there before the cart opens. */
+function useFillCart(source: Source) {
+  const { setQuantity } = useCart()
+  return () => {
+    if (!source.isRepeat) return
+    for (const line of source.lines) setQuantity(line.medicine_id, line.quantity)
+  }
+}
+
 /** Stock or limits changed. The cart is where people fix quantities, so send them there. */
 function CannotCheckOut({ cart, source }: { cart: CheckedCart; source: Source }) {
-  const { setQuantity } = useCart()
-  const navigate = useNavigate()
-
-  function openInCart() {
-    if (source.isRepeat) {
-      for (const line of source.lines) setQuantity(line.medicine_id, line.quantity)
-    }
-    void navigate('/cart')
-  }
+  const fillCart = useFillCart(source)
 
   return (
     <Empty title="Some medicines need your attention">
@@ -218,7 +220,9 @@ function CannotCheckOut({ cart, source }: { cart: CheckedCart; source: Source })
             </li>
           ))}
       </ul>
-      <Button onClick={openInCart}>Fix in cart</Button>
+      <ButtonLink to="/cart" onClick={fillCart}>
+        Fix in cart
+      </ButtonLink>
     </Empty>
   )
 }
@@ -231,7 +235,7 @@ function CheckoutSteps({ source }: { source: Source }) {
     enabled: lines.length > 0,
   })
   // Without saved details the form is simply empty, so a failure here must not block the order.
-  const saved = useQuery({ queryKey: ['last-delivery'], queryFn: api.lastDelivery })
+  const saved = useQuery({ queryKey: ['last-delivery'], queryFn: api.lastDelivery, gcTime: 0 })
 
   if (lines.length === 0) {
     return (
@@ -240,7 +244,8 @@ function CheckoutSteps({ source }: { source: Source }) {
       </Empty>
     )
   }
-  if (cart.error) return <LoadError error={cart.error} onRetry={cart.refetch} />
+  // A failed refresh keeps the form, so typed details are not lost.
+  if (cart.error && !cart.data) return <LoadError error={cart.error} onRetry={cart.refetch} />
   if (cart.isPending || saved.isPending) return <Loading>Checking prices and stock</Loading>
   if (!cart.data.can_check_out) return <CannotCheckOut cart={cart.data} source={source} />
   return <CheckoutForm cart={cart.data} source={source} saved={saved.data ?? null} />

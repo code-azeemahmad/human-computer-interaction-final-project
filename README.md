@@ -74,6 +74,13 @@ cd frontend && npm run build && GENTIAN_API=http://127.0.0.1:8011 npx vite previ
 
 After a change to the site, `npm run figma` in `frontend/` updates the plugin, and `npm run capture` takes the screenshots again. Both read the built site at http://localhost:4173, so run `npm run build && npx vite preview` and the back end first.
 
+## Report
+
+1. Copy `report/student.example.json` to `report/student.json` and fill it in. Git ignores this file.
+2. Run `node report/build.mjs`. The PDF is saved in `report/build/`, named after the roll number.
+
+Empty values appear in the PDF as yellow blanks. The navigation table, diagrams and KLM tables are printed from `design/`, and `npm run check:navigation` in `frontend/` confirms that no control is missing from the table.
+
 ## Folders
 
 | Folder | Contents |

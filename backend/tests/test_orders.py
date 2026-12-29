@@ -158,3 +158,15 @@ def test_last_delivery_returns_own_latest_details(sign_in, ids):
 
     assert ayesha.get("/api/orders/last-delivery").json()["delivery"]["area"] == "Gulberg"
     assert omar.get("/api/orders/last-delivery").json() == {"delivery": None}
+
+
+def test_huge_upload_is_refused_before_sign_in_is_checked(client):
+    headers = {"content-length": str(50 * 1024 * 1024)}
+    response = client.post("/api/prescriptions", headers=headers, content=b"")
+    assert response.status_code == 413
+    assert "5 MB" in response.json()["error"]["message"]
+
+
+def test_request_without_a_size_is_refused(client):
+    response = client.post("/api/prescriptions", content=iter([b"abc"]))
+    assert response.status_code == 411

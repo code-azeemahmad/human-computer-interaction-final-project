@@ -25,7 +25,7 @@ def not_found(what: str) -> AppError:
     return AppError(404, "NOT_FOUND", f"We could not find that {what}.")
 
 
-def _response(status: int, code: str, message: str, fields: dict[str, str]) -> JSONResponse:
+def error_response(status: int, code: str, message: str, fields: dict[str, str]) -> JSONResponse:
     body = {"error": {"code": code, "message": message, "fields": fields}}
     return JSONResponse(body, status_code=status)
 
@@ -43,18 +43,18 @@ def _field_errors(error: RequestValidationError) -> dict[str, str]:
 def add_error_handlers(app: FastAPI) -> None:
     @app.exception_handler(AppError)
     async def handle_app_error(_: Request, error: AppError) -> JSONResponse:
-        return _response(error.status, error.code, error.message, error.fields)
+        return error_response(error.status, error.code, error.message, error.fields)
 
     @app.exception_handler(RequestValidationError)
     async def handle_validation(_: Request, error: RequestValidationError) -> JSONResponse:
-        return _response(422, "INVALID", "Some details need fixing.", _field_errors(error))
+        return error_response(422, "INVALID", "Some details need fixing.", _field_errors(error))
 
     @app.exception_handler(HTTPException)
     async def handle_http(_: Request, error: HTTPException) -> JSONResponse:
-        return _response(error.status_code, "HTTP_ERROR", str(error.detail), {})
+        return error_response(error.status_code, "HTTP_ERROR", str(error.detail), {})
 
     @app.exception_handler(Exception)
     async def handle_unexpected(request: Request, error: Exception) -> JSONResponse:
         logger.error("Unexpected error on %s", request.url.path, exc_info=error)
         message = "Something went wrong on our side. Try again in a moment."
-        return _response(500, "SERVER_ERROR", message, {})
+        return error_response(500, "SERVER_ERROR", message, {})

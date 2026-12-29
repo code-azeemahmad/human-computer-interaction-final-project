@@ -47,6 +47,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(lines))
   }, [lines])
 
+  // Another tab changed the cart, for example by placing the order.
+  useEffect(() => {
+    const update = (event: StorageEvent) => {
+      if (event.key === STORAGE_KEY) setLines(readCart(event.newValue))
+    }
+    window.addEventListener('storage', update)
+    return () => window.removeEventListener('storage', update)
+  }, [])
+
   const value = useMemo<CartValue>(
     () => ({
       lines,

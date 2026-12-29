@@ -23,12 +23,23 @@ const REASONS = [
   'The medicine or strength does not match the prescription.',
 ]
 
-function useMove(order: Order, onDone: (message: string) => void) {
+interface Outcome {
+  text: string
+  isError?: boolean
+}
+
+function useMove(order: Order, onDone: (outcome: Outcome) => void) {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: ({ to, reason }: { to: OrderStatus; reason?: string; done: string }) =>
       api.setStatus(order.id, to, reason),
-    onSuccess: (_, { done }) => onDone(`${order.number} ${done}`),
+    onSuccess: (_, { done }) => onDone({ text: `${order.number} ${done}` }),
+    // Somebody else changed the order, so it leaves this list. The reason has to stay on the page.
+    onError: (error) => {
+      if (error instanceof ApiError && error.status === 409) {
+        onDone({ text: `${order.number}: ${error.message}`, isError: true })
+      }
+    },
     onSettled: () => queryClient.invalidateQueries({ queryKey: ['queue'] }),
   })
 }
@@ -123,7 +134,7 @@ function PrescriptionFile({ order }: { order: Order }) {
   )
 }
 
-function Decision({ order, onDone }: { order: Order; onDone: (message: string) => void }) {
+function Decision({ order, onDone }: { order: Order; onDone: (outcome: Outcome) => void }) {
   const move = useMove(order, onDone)
   const [isRejecting, setIsRejecting] = useState(false)
   return (
@@ -172,7 +183,7 @@ function Decision({ order, onDone }: { order: Order; onDone: (message: string) =
   )
 }
 
-function OrderReview({ order, onDone }: { order: Order; onDone: (message: string) => void }) {
+function OrderReview({ order, onDone }: { order: Order; onDone: (outcome: Outcome) => void }) {
   return (
     <section
       aria-label={`Order ${order.number}`}
@@ -214,7 +225,7 @@ export function PrescriptionReview() {
   const [params, setParams] = useSearchParams()
   const tab = TABS.find(({ status }) => status === params.get('status')) ?? TABS[0]
   const [selectedId, setSelectedId] = useState<number | null>(null)
-  const [message, setMessage] = useState('')
+  const [outcome, setOutcome] = useState<Outcome>({ text: '' })
   const { data, error, isPending, refetch } = useQuery({
     queryKey: ['queue', tab.status],
     queryFn: () => api.queue(tab.status),
@@ -233,14 +244,17 @@ export function PrescriptionReview() {
             className="h-12 rounded-control border border-line bg-surface px-4 font-semibold hover:bg-gentian-tint aria-pressed:border-gentian aria-pressed:bg-gentian-tint aria-pressed:text-gentian"
             onClick={() => {
               setParams({ status })
-              setMessage('')
+              setOutcome({ text: '' })
             }}
           >
             {label} ({data?.counts[status] ?? 0})
           </button>
         ))}
-        <p role="status" className="ml-2 font-semibold text-success">
-          {message}
+        <p
+          role="status"
+          className={`ml-2 font-semibold ${outcome.isError ? 'text-danger' : 'text-success'}`}
+        >
+          {outcome.text}
         </p>
       </div>
       {isPending && <Loading>Loading orders</Loading>}
@@ -271,7 +285,7 @@ export function PrescriptionReview() {
               </li>
             ))}
           </ul>
-          <OrderReview key={selected.id} order={selected} onDone={setMessage} />
+          <OrderReview key={selected.id} order={selected} onDone={setOutcome} />
         </div>
       )}
     </Screen>

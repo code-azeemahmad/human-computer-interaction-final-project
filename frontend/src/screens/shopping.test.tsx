@@ -206,6 +206,34 @@ describe('S4 Checkout', () => {
     expect(screen.getByLabelText('Area in Lahore')).toHaveValue('Model Town')
   })
 
+  test('never shows the address of the customer who signed out before', async () => {
+    putInCart(paracetamol)
+    const answers = [delivery, null]
+    mockApi({
+      ...signedIn,
+      'GET /medicines': { items: [], categories: [] },
+      'POST /cart/check': makeCart(paracetamol),
+      'GET /orders/last-delivery': () => ({ delivery: answers.shift() }),
+      'POST /auth/sign-out': () => new Response(null, { status: 204 }),
+      'POST /auth/sign-in': { user: { ...customer, id: 99, name: 'Omar Malik' } },
+    })
+    const user = openApp('/checkout')
+    await screen.findByText(/House 12, Model Town/)
+    await user.click(screen.getByRole('button', { name: /^Sign out/ }))
+    await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Sign out' }))
+
+    await user.click(await screen.findByRole('link', { name: 'Sign in' }))
+    await user.type(screen.getByLabelText('Email'), 'omar@example.com')
+    await user.type(screen.getByLabelText('Password'), 'gentian-demo')
+    await user.click(screen.getAllByRole('button', { name: 'Sign in' }).at(-1)!)
+    await screen.findByText('Omar Malik')
+    await user.click(screen.getByRole('link', { name: cartWith(1) }))
+    await user.click(await screen.findByRole('button', { name: 'Go to checkout' }))
+
+    expect(await screen.findByLabelText('House and street')).toHaveValue('')
+    expect(screen.queryByText(/House 12/)).not.toBeInTheDocument()
+  })
+
   test('shows field errors and moves to the first one', async () => {
     putInCart(paracetamol)
     mockApi({
@@ -287,7 +315,7 @@ describe('S4 Checkout', () => {
       'GET /orders': { items: [makeOrder()] },
     })
     const user = openApp('/checkout?again=7')
-    await user.click(await screen.findByRole('button', { name: 'Fix in cart' }))
+    await user.click(await screen.findByRole('link', { name: 'Fix in cart' }))
     expect(address()).toBe('/cart')
     expect(screen.getByRole('link', { name: cartWith(2) })).toBeInTheDocument()
   })
