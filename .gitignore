@@ -1,0 +1,25 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+# Node
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+# Local data and secrets
+.env
+.env.*
+!.env.example
+backend/data/
+# Report with personal details stays local
+report/student.json
+report/build/
+*_HCI_Project.pdf
+.DS_Store
+*.tsbuildinfo

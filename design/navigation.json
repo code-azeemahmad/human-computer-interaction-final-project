@@ -1,0 +1,39 @@
+{
+  "screens": [
+    { "id": "S1", "name": "Shop", "path": "/", "parent": null, "role": "Anyone", "functions": ["F1"] },
+    { "id": "S2", "name": "Medicine details", "path": "/medicines/paracetamol-500-mg-tablet", "parent": "S1", "role": "Anyone", "functions": ["F2"] },
+    { "id": "S3", "name": "Cart", "path": "/cart", "parent": "S1", "role": "Anyone", "functions": ["F3"] },
+    { "id": "S4", "name": "Checkout", "path": "/checkout", "parent": "S3", "role": "Customer", "functions": ["F4"] },
+    { "id": "S5", "name": "My orders", "path": "/orders", "parent": "S1", "role": "Customer", "functions": ["F5"] },
+    { "id": "S6", "name": "Sign in / create account", "path": "/sign-in", "parent": "S1", "role": "Anyone", "functions": ["F6"] },
+    { "id": "S7", "name": "Prescription review", "path": "/review", "parent": "S1", "role": "Pharmacist", "functions": ["F7"] }
+  ],
+  "note": "\"as\" is who uses the control in the automated check. \"on\": \"All\" means the control is on every screen. \"control\" is the accessible name.",
+  "controls": [
+    { "on": "All", "control": "Gentian Pharmacy", "type": "Link", "opens": "S1", "condition": "None", "back": "Browser back", "as": "guest" },
+    { "on": "All", "control": "Shop", "type": "Menu item", "opens": "S1", "condition": "None", "back": "Browser back", "as": "guest" },
+    { "on": "All", "control": "My orders", "type": "Menu item", "opens": "S5", "condition": "Signed in as customer", "back": "Shop in trail", "as": "customer" },
+    { "on": "All", "control": "My orders", "type": "Menu item", "opens": "S6", "condition": "Not signed in; S5 opens after sign-in", "back": "Shop in trail", "as": "guest" },
+    { "on": "All", "control": "Cart", "type": "Menu item", "opens": "S3", "condition": "Hidden for pharmacists", "back": "Shop in trail", "as": "guest" },
+    { "on": "All", "control": "Sign in", "type": "Menu item", "opens": "S6", "condition": "Not signed in", "back": "Shop in trail", "as": "guest" },
+    { "on": "All", "control": "Prescription review", "type": "Menu item", "opens": "S7", "condition": "Signed in as pharmacist", "back": "Shop in trail", "as": "pharmacist" },
+    { "on": "All", "control": "Sign out", "type": "Button", "opens": "Sign out dialog", "condition": "Signed in", "back": "Stay signed in", "as": "customer" },
+    { "on": "Sign out dialog", "control": "Sign out", "type": "Button", "opens": "S1", "condition": "None", "back": "Sign in", "as": "customer" },
+    { "on": "S1", "control": "Paracetamol 500 mg", "type": "Link", "opens": "S2", "condition": "None", "back": "Shop in trail", "as": "guest" },
+    { "on": "S1", "control": "Add Paracetamol 500 mg tablet to cart", "type": "Button", "opens": "S1", "condition": "In stock; turns into a quantity control", "back": "One less", "as": "guest" },
+    { "on": "S2", "control": "Shop", "type": "Trail link", "opens": "S1", "condition": "None", "back": "Browser back", "as": "guest" },
+    { "on": "S2", "control": "Pain and fever", "type": "Trail link", "opens": "S1", "condition": "Opens the shop with this category chosen", "back": "Browser back", "as": "guest" },
+    { "on": "S2", "control": "Paracetamol 120 mg / 5 ml syrup", "type": "Link", "opens": "S2", "condition": "Another pack of the same medicine exists", "back": "Browser back", "as": "guest" },
+    { "on": "S2", "control": "Add to cart", "type": "Button", "opens": "S2", "condition": "In stock; View cart then appears", "back": "Remove from cart", "as": "guest" },
+    { "on": "S2", "control": "View cart", "type": "Link", "opens": "S3", "condition": "Medicine is in the cart", "back": "Shop in trail", "as": "guest", "cart": true },
+    { "on": "S3", "control": "Shop", "type": "Trail link", "opens": "S1", "condition": "None", "back": "Browser back", "as": "guest" },
+    { "on": "S3", "control": "Paracetamol 500 mg tablet", "type": "Link", "opens": "S2", "condition": "Medicine is in the cart", "back": "Browser back", "as": "guest", "cart": true },
+    { "on": "S3", "control": "Keep shopping", "type": "Link", "opens": "S1", "condition": "Cart is not empty", "back": "Cart in top bar", "as": "guest", "cart": true },
+    { "on": "S3", "control": "Go to checkout", "type": "Button", "opens": "S4", "condition": "Signed in and no problems in the cart", "back": "Cart in trail", "as": "customer", "cart": true },
+    { "on": "S3", "control": "Go to checkout", "type": "Button", "opens": "S6", "condition": "Not signed in; S4 opens after sign-in", "back": "Browser back", "as": "guest", "cart": true },
+    { "on": "S3", "control": "Find a medicine", "type": "Link", "opens": "S1", "condition": "Cart is empty", "back": "Cart in top bar", "as": "guest" },
+    { "on": "S4", "control": "Shop", "type": "Trail link", "opens": "S1", "condition": "None", "back": "Browser back", "as": "customer", "cart": true },
+    { "on": "S4", "control": "Cart", "type": "Trail link", "opens": "S3", "condition": "None", "back": "Go to checkout", "as": "customer", "cart": true },
+    { "on": "S4", "control": "Back to cart", "type": "Link", "opens": "S3", "condition": "None", "back": "Go to checkout", "as": "customer", "cart": true }
+  ]
+}
