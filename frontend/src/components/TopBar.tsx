@@ -4,7 +4,6 @@ import { useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router'
 import { api } from '../lib/api'
 import { useCart } from '../lib/cart'
-import { count } from '../lib/format'
 import { useUser } from '../lib/session'
 import { Button } from './Button'
 import { Dialog } from './Dialog'
@@ -46,22 +45,19 @@ function SignOutDialog({ onClose }: { onClose: () => void }) {
   )
 }
 
+const isRepeat = (search: string) => new URLSearchParams(search).has('again')
+
 function CartLink() {
   const { packs } = useCart()
-  const { pathname } = useLocation()
-  // Checkout is part of the cart, so the same item stays marked.
-  const isCurrent = pathname === '/cart' || pathname === '/checkout'
+  const { pathname, search } = useLocation()
+  // Checkout is part of the cart, unless it repeats an order from My orders.
+  const isCurrent = pathname === '/cart' || (pathname === '/checkout' && !isRepeat(search))
   return (
-    <Link
-      to="/cart"
-      className={ITEM}
-      aria-current={isCurrent ? 'page' : undefined}
-      aria-label={`Cart, ${count(packs, 'pack')}`}
-    >
+    <Link to="/cart" className={ITEM} aria-current={isCurrent ? 'page' : undefined}>
       <ShoppingCart size={20} aria-hidden />
       Cart
       <span className="min-w-7 rounded-control bg-gentian px-2 text-center text-small leading-6 font-semibold text-surface tabular-nums">
-        {packs}
+        {packs} <span className="sr-only">{packs === 1 ? 'pack' : 'packs'}</span>
       </span>
     </Link>
   )
@@ -69,12 +65,13 @@ function CartLink() {
 
 export function TopBar() {
   const { data: user } = useUser()
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
   // The menu belongs to the page it was opened on, so it closes itself after moving.
   const [openOn, setOpenOn] = useState<string | null>(null)
   const [isSigningOut, setIsSigningOut] = useState(false)
   const isOpen = openOn === pathname
   const isPharmacist = user?.role === 'pharmacist'
+  const isInOrders = pathname === '/orders' || (pathname === '/checkout' && isRepeat(search))
   const isInShop = pathname === '/' || pathname.startsWith('/medicines/')
 
   return (
@@ -107,9 +104,9 @@ export function TopBar() {
               Prescription review
             </NavLink>
           ) : (
-            <NavLink to="/orders" className={ITEM}>
+            <Link to="/orders" className={ITEM} aria-current={isInOrders ? 'page' : undefined}>
               My orders
-            </NavLink>
+            </Link>
           )}
           <span className="hidden flex-1 md:block" />
           {!isPharmacist && <CartLink />}

@@ -9,7 +9,8 @@ if (!root) throw new Error('index.html has no #root element')
 
 createRoot(root).render(
   <StrictMode>
-    <BrowserRouter>
+    {/* Move at once: a delayed move lets sign-out reach a protected screen first. */}
+    <BrowserRouter useTransitions={false}>
       <App queryClient={createQueryClient()} />
     </BrowserRouter>
   </StrictMode>,

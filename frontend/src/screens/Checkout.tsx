@@ -1,22 +1,18 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { type FormEvent, type ReactNode, useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router'
+import { Link, useNavigate, useSearchParams } from 'react-router'
 import { Button, ButtonLink } from '../components/Button'
 import { Field } from '../components/Field'
 import { PrescriptionUpload } from '../components/PrescriptionUpload'
-import { Screen } from '../components/Screen'
+import { type Crumb, Screen } from '../components/Screen'
 import { Alert, Empty, Loading, LoadError } from '../components/States'
 import { Totals } from '../components/Totals'
 import { api, ApiError } from '../lib/api'
 import { useCart } from '../lib/cart'
-import { fullName, money } from '../lib/format'
+import { fullName, money, problemText } from '../lib/format'
 import { useUser } from '../lib/session'
 import type { CartEntry, CheckedCart, Delivery, Prescription } from '../lib/types'
 
-const TRAIL = [
-  { label: 'Shop', to: '/' },
-  { label: 'Cart', to: '/cart' },
-]
 const CART_CHANGED = 409
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -59,6 +55,21 @@ function DeliveryFields({ value, errors, onChange }: DeliveryFieldsProps) {
   )
 }
 
+function SavedDelivery({ value, onEdit }: { value: Delivery; onEdit: () => void }) {
+  return (
+    <div className="flex items-start justify-between gap-4">
+      <address className="not-italic">
+        <strong className="font-semibold">{value.name}</strong>, {value.phone}
+        <br />
+        {value.address}, {value.area}, Lahore
+      </address>
+      <Button variant="outline" size="small" onClick={onEdit}>
+        Change details
+      </Button>
+    </div>
+  )
+}
+
 function OrderSummary({ cart, children }: { cart: CheckedCart; children: ReactNode }) {
   return (
     <aside
@@ -86,28 +97,44 @@ function OrderSummary({ cart, children }: { cart: CheckedCart; children: ReactNo
   )
 }
 
-function CheckoutForm({ cart, lines }: { cart: CheckedCart; lines: CartEntry[] }) {
+/** Where the medicines come from: the cart, or an earlier order that is being repeated. */
+interface Source {
+  lines: CartEntry[]
+  back: Crumb
+  isRepeat: boolean
+}
+
+interface CheckoutFormProps {
+  cart: CheckedCart
+  source: Source
+  saved: Delivery | null
+}
+
+function CheckoutForm({ cart, source, saved }: CheckoutFormProps) {
   const { data: user } = useUser()
   const { clear } = useCart()
   const navigate = useNavigate()
   const queryClient = useQueryClient()
   const form = useRef<HTMLFormElement>(null)
   const [prescription, setPrescription] = useState<Prescription | null>(null)
-  const [delivery, setDelivery] = useState<Delivery>({
-    name: user?.name ?? '',
-    phone: '',
-    address: '',
-    area: '',
-  })
+  const [isEditing, setIsEditing] = useState(!saved)
+  const [delivery, setDelivery] = useState<Delivery>(
+    saved ?? { name: user?.name ?? '', phone: '', address: '', area: '' },
+  )
 
   const order = useMutation({
     mutationFn: () =>
-      api.placeOrder({ lines, delivery, prescription_id: prescription?.id ?? null }),
+      api.placeOrder({
+        lines: source.lines,
+        delivery,
+        prescription_id: prescription?.id ?? null,
+      }),
     onSuccess: async (placed) => {
       await queryClient.invalidateQueries({ queryKey: ['orders'] })
       await navigate(`/orders?placed=${placed.id}`)
-      clear()
+      if (!source.isRepeat) clear()
       void queryClient.invalidateQueries({ queryKey: ['medicines'] })
+      void queryClient.invalidateQueries({ queryKey: ['last-delivery'] })
     },
     onError: () =>
       requestAnimationFrame(() =>
@@ -135,7 +162,11 @@ function CheckoutForm({ cart, lines }: { cart: CheckedCart; lines: CartEntry[] }
           </Section>
         )}
         <Section title="Delivery details">
-          <DeliveryFields value={delivery} errors={errors} onChange={setDelivery} />
+          {isEditing ? (
+            <DeliveryFields value={delivery} errors={errors} onChange={setDelivery} />
+          ) : (
+            <SavedDelivery value={delivery} onEdit={() => setIsEditing(true)} />
+          )}
         </Section>
         <Section title="Payment">
           <p>Pay {money(cart.total_paisa)} in cash when your order arrives.</p>
@@ -155,38 +186,97 @@ function CheckoutForm({ cart, lines }: { cart: CheckedCart; lines: CartEntry[] }
         <Button type="submit" disabled={order.isPending}>
           {order.isPending ? 'Placing order' : 'Place order'}
         </Button>
-        <ButtonLink to="/cart" variant="quiet">
-          Back to cart
+        <ButtonLink to={source.back.to} variant="quiet">
+          Back to {source.back.label.toLowerCase()}
         </ButtonLink>
       </OrderSummary>
     </form>
   )
 }
 
-export function Checkout() {
-  const { lines } = useCart()
-  const { data, error, isPending, refetch } = useQuery({
+/** Stock or limits changed. The cart is where people fix quantities, so send them there. */
+function CannotCheckOut({ cart, source }: { cart: CheckedCart; source: Source }) {
+  const { setQuantity } = useCart()
+  const navigate = useNavigate()
+
+  function openInCart() {
+    if (source.isRepeat) {
+      for (const line of source.lines) setQuantity(line.medicine_id, line.quantity)
+    }
+    void navigate('/cart')
+  }
+
+  return (
+    <Empty title="Some medicines need your attention">
+      <ul>
+        {cart.lines
+          .filter((line) => line.problem)
+          .map((line) => (
+            <li key={line.medicine_id}>
+              {line.medicine && `${fullName(line.medicine)}: `}
+              {problemText(line)}
+            </li>
+          ))}
+      </ul>
+      <Button onClick={openInCart}>Fix in cart</Button>
+    </Empty>
+  )
+}
+
+function CheckoutSteps({ source }: { source: Source }) {
+  const { lines } = source
+  const cart = useQuery({
     queryKey: ['cart', lines],
     queryFn: () => api.checkCart(lines),
     enabled: lines.length > 0,
   })
+  // Without saved details the form is simply empty, so a failure here must not block the order.
+  const saved = useQuery({ queryKey: ['last-delivery'], queryFn: api.lastDelivery })
 
+  if (lines.length === 0) {
+    return (
+      <Empty title="There is nothing to check out">
+        <ButtonLink to="/">Find a medicine</ButtonLink>
+      </Empty>
+    )
+  }
+  if (cart.error) return <LoadError error={cart.error} onRetry={cart.refetch} />
+  if (cart.isPending || saved.isPending) return <Loading>Checking prices and stock</Loading>
+  if (!cart.data.can_check_out) return <CannotCheckOut cart={cart.data} source={source} />
+  return <CheckoutForm cart={cart.data} source={source} saved={saved.data ?? null} />
+}
+
+const SHOP = { label: 'Shop', to: '/' }
+const CART = { label: 'Cart', to: '/cart' }
+const ORDERS = { label: 'My orders', to: '/orders' }
+
+function CartCheckout() {
+  const { lines } = useCart()
   return (
-    <Screen id="S4" title="Checkout" trail={TRAIL}>
-      {lines.length === 0 && (
-        <Empty title="There is nothing to check out">
-          <ButtonLink to="/">Find a medicine</ButtonLink>
-        </Empty>
-      )}
-      {lines.length > 0 && isPending && <Loading>Checking prices and stock</Loading>}
-      {error && <LoadError error={error} onRetry={refetch} />}
-      {data && !data.can_check_out && (
-        <Empty title="Some medicines need your attention">
-          <p>Stock or limits changed since you added them.</p>
-          <ButtonLink to="/cart">Open cart</ButtonLink>
-        </Empty>
-      )}
-      {data?.can_check_out && <CheckoutForm cart={data} lines={lines} />}
+    <Screen id="S4" title="Checkout" trail={[SHOP, CART]}>
+      <CheckoutSteps source={{ lines, back: CART, isRepeat: false }} />
     </Screen>
   )
+}
+
+function RepeatCheckout({ orderId }: { orderId: string }) {
+  const { data, error, isPending, refetch } = useQuery({
+    queryKey: ['orders'],
+    queryFn: api.orders,
+  })
+  const items = data?.find((order) => String(order.id) === orderId)?.items ?? []
+  const lines = items.map(({ medicine, quantity }) => ({ medicine_id: medicine.id, quantity }))
+  return (
+    <Screen id="S4" title="Checkout" trail={[SHOP, ORDERS]}>
+      {isPending && <Loading>Loading your order</Loading>}
+      {error && <LoadError error={error} onRetry={refetch} />}
+      {data && <CheckoutSteps source={{ lines, back: ORDERS, isRepeat: true }} />}
+    </Screen>
+  )
+}
+
+export function Checkout() {
+  const [params] = useSearchParams()
+  const again = params.get('again')
+  return again ? <RepeatCheckout orderId={again} /> : <CartCheckout />
 }

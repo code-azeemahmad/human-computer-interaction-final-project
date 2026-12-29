@@ -86,7 +86,7 @@ function CartControl({ medicine }: { medicine: Medicine }) {
     <Button
       size="small"
       disabled={medicine.stock === 0}
-      aria-label={`Add ${fullName(medicine)} to cart`}
+      aria-label={`Add to cart: ${fullName(medicine)}`}
       onClick={() => setQuantity(medicine.id, 1)}
     >
       Add to cart
@@ -261,11 +261,13 @@ export function Shop() {
           {error && <LoadError error={error} onRetry={refetch} />}
           {data && (
             <>
-              <h2 role="status" className="mb-2 px-4 text-subheading">
-                {count(data.items.length, 'medicine')}
-                {filters.q && ` for “${filters.q}”`}
-                {filters.category && ` in ${filters.category}`}
-              </h2>
+              <div role="status">
+                <h2 className="mb-2 px-4 text-subheading">
+                  {count(data.items.length, 'medicine')}
+                  {filters.q && ` for “${filters.q}”`}
+                  {filters.category && ` in ${filters.category}`}
+                </h2>
+              </div>
               {data.items.length === 0 ? (
                 <Empty title="No medicines match">
                   <p>Check the spelling, or remove the filters to see everything we stock.</p>

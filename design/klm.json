@@ -1,17 +1,47 @@
 {
   "operators": {
-    "K": { "action": "Press one key", "seconds": 0.28 },
-    "P": { "action": "Point with the mouse", "seconds": 1.1 },
-    "B": { "action": "Click the mouse button", "seconds": 0.2 },
-    "H": { "action": "Move a hand between mouse and keyboard", "seconds": 0.4 },
-    "M": { "action": "Think or prepare", "seconds": 1.35 }
+    "K": {
+      "action": "Press one key",
+      "seconds": 0.28
+    },
+    "P": {
+      "action": "Point with the mouse",
+      "seconds": 1.1
+    },
+    "B": {
+      "action": "Click the mouse button",
+      "seconds": 0.2
+    },
+    "H": {
+      "action": "Move a hand between mouse and keyboard",
+      "seconds": 0.4
+    },
+    "M": {
+      "action": "Think or prepare",
+      "seconds": 1.35
+    }
   },
   "responses": {
-    "search": { "label": "Results appear after typing", "seconds": null },
-    "cart": { "label": "S3 opens with checked prices", "seconds": null },
-    "checkout": { "label": "S4 opens", "seconds": null },
-    "orders": { "label": "S5 opens with orders", "seconds": null },
-    "place": { "label": "Order is saved and S5 confirms it", "seconds": null }
+    "search": {
+      "label": "Results appear after typing",
+      "seconds": 0.31
+    },
+    "cart": {
+      "label": "S3 opens with checked prices",
+      "seconds": 0.09
+    },
+    "checkout": {
+      "label": "S4 opens",
+      "seconds": 0.08
+    },
+    "orders": {
+      "label": "S5 opens with orders",
+      "seconds": 0.14
+    },
+    "place": {
+      "label": "Order is saved and S5 confirms it",
+      "seconds": 0.22
+    }
   },
   "task": "A signed-in customer orders 2 packs of paracetamol 500 mg again, delivered to the usual address.",
   "goalSeconds": 20,
@@ -30,49 +60,183 @@
   },
   "blocks": {
     "typeDelivery": [
-      { "step": "Click the mobile number field", "ops": "P B" },
-      { "step": "Move the hand to the keyboard", "ops": "H" },
-      { "step": "Recall and type the mobile number", "ops": "M K:phone" },
-      { "step": "Press Tab", "ops": "K" },
-      { "step": "Recall and type the house and street", "ops": "M K:address" },
-      { "step": "Press Tab", "ops": "K" },
-      { "step": "Recall and type the area", "ops": "M K:area" },
-      { "step": "Move the hand to the mouse", "ops": "H" }
+      {
+        "step": "Click the mobile number field",
+        "ops": "P B"
+      },
+      {
+        "step": "Move the hand to the keyboard",
+        "ops": "H"
+      },
+      {
+        "step": "Recall and type the mobile number",
+        "ops": "M K:phone"
+      },
+      {
+        "step": "Press Tab",
+        "ops": "K"
+      },
+      {
+        "step": "Recall and type the house and street",
+        "ops": "M K:address"
+      },
+      {
+        "step": "Press Tab",
+        "ops": "K"
+      },
+      {
+        "step": "Recall and type the area",
+        "ops": "M K:area"
+      },
+      {
+        "step": "Move the hand to the mouse",
+        "ops": "H"
+      }
     ],
     "findAndAdd": [
-      { "step": "Decide to search", "ops": "M" },
-      { "step": "Click the search field", "ops": "P B" },
-      { "step": "Move the hand to the keyboard", "ops": "H" },
-      { "step": "Type \"para\"", "ops": "K:search" },
-      { "step": "Wait for the results", "ops": "R:search" },
-      { "step": "Find paracetamol 500 mg", "ops": "M" },
-      { "step": "Move the hand to the mouse", "ops": "H" },
-      { "step": "Click Add to cart", "ops": "P B" },
-      { "step": "Click + for a second pack", "ops": "P B" },
-      { "step": "Decide to finish and click Cart", "ops": "M P B" },
-      { "step": "Wait for S3", "ops": "R:cart" }
+      {
+        "step": "Decide to search",
+        "ops": "M"
+      },
+      {
+        "step": "Click the search field",
+        "ops": "P B"
+      },
+      {
+        "step": "Move the hand to the keyboard",
+        "ops": "H"
+      },
+      {
+        "step": "Type \"para\"",
+        "ops": "K:search"
+      },
+      {
+        "step": "Wait for the results",
+        "ops": "R:search"
+      },
+      {
+        "step": "Find paracetamol 500 mg",
+        "ops": "M"
+      },
+      {
+        "step": "Move the hand to the mouse",
+        "ops": "H"
+      },
+      {
+        "step": "Click Add to cart",
+        "ops": "P B"
+      },
+      {
+        "step": "Click + for a second pack",
+        "ops": "P B"
+      },
+      {
+        "step": "Decide to finish and click Cart",
+        "ops": "M P B"
+      },
+      {
+        "step": "Wait for S3",
+        "ops": "R:cart"
+      }
     ],
     "findOrder": [
-      { "step": "Decide to repeat an order and click My orders", "ops": "M P B" },
-      { "step": "Wait for S5", "ops": "R:orders" },
-      { "step": "Find the paracetamol order", "ops": "M" },
-      { "step": "Click Order again", "ops": "P B" }
+      {
+        "step": "Decide to repeat an order and click My orders",
+        "ops": "M P B"
+      },
+      {
+        "step": "Wait for S5",
+        "ops": "R:orders"
+      },
+      {
+        "step": "Find the paracetamol order",
+        "ops": "M"
+      },
+      {
+        "step": "Click Order again",
+        "ops": "P B"
+      }
     ],
     "cartToCheckout": [
-      { "step": "Check the cart and click Go to checkout", "ops": "M P B" },
-      { "step": "Wait for S4", "ops": "R:checkout" }
+      {
+        "step": "Check the cart and click Go to checkout",
+        "ops": "M P B"
+      },
+      {
+        "step": "Wait for S4",
+        "ops": "R:checkout"
+      }
     ],
     "place": [
-      { "step": "Check the order and click Place order", "ops": "M P B" },
-      { "step": "Wait for the confirmation on S5", "ops": "R:place" }
+      {
+        "step": "Check the order and click Place order",
+        "ops": "M P B"
+      },
+      {
+        "step": "Wait for the confirmation on S5",
+        "ops": "R:place"
+      }
     ],
-    "waitCart": [{ "step": "Wait for S3", "ops": "R:cart" }],
-    "waitCheckout": [{ "step": "Wait for S4", "ops": "R:checkout" }]
+    "waitCart": [
+      {
+        "step": "Wait for S3",
+        "ops": "R:cart"
+      }
+    ],
+    "waitCheckout": [
+      {
+        "step": "Wait for S4",
+        "ops": "R:checkout"
+      }
+    ]
   },
   "methods": [
-    { "id": "M1-before", "method": 1, "version": "before", "name": "Search on S1", "blocks": ["findAndAdd", "cartToCheckout", "typeDelivery", "place"] },
-    { "id": "M2-before", "method": 2, "version": "before", "name": "Order again on S5", "blocks": ["findOrder", "waitCart", "cartToCheckout", "typeDelivery", "place"] },
-    { "id": "M1-after", "method": 1, "version": "after", "name": "Search on S1", "blocks": ["findAndAdd", "cartToCheckout", "place"] },
-    { "id": "M2-after", "method": 2, "version": "after", "name": "Order again on S5", "blocks": ["findOrder", "waitCheckout", "place"] }
+    {
+      "id": "M1-before",
+      "method": 1,
+      "version": "before",
+      "name": "Search on S1",
+      "blocks": [
+        "findAndAdd",
+        "cartToCheckout",
+        "typeDelivery",
+        "place"
+      ]
+    },
+    {
+      "id": "M2-before",
+      "method": 2,
+      "version": "before",
+      "name": "Order again on S5",
+      "blocks": [
+        "findOrder",
+        "waitCart",
+        "cartToCheckout",
+        "typeDelivery",
+        "place"
+      ]
+    },
+    {
+      "id": "M1-after",
+      "method": 1,
+      "version": "after",
+      "name": "Search on S1",
+      "blocks": [
+        "findAndAdd",
+        "cartToCheckout",
+        "place"
+      ]
+    },
+    {
+      "id": "M2-after",
+      "method": 2,
+      "version": "after",
+      "name": "Order again on S5",
+      "blocks": [
+        "findOrder",
+        "waitCheckout",
+        "place"
+      ]
+    }
   ]
 }

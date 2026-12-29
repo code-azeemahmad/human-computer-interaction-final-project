@@ -29,7 +29,7 @@ export function PrescriptionUpload({ value, onChange, error }: PrescriptionUploa
           className={`shrink-0 ${value ? 'text-success' : 'text-gentian'} ${upload.isPending ? 'animate-spin' : ''}`}
           aria-hidden
         />
-        <span role="status">
+        <span>
           {upload.isPending && 'Checking your file'}
           {!upload.isPending && value && (
             <>
@@ -60,6 +60,10 @@ export function PrescriptionUpload({ value, onChange, error }: PrescriptionUploa
           upload.mutate(file)
         }}
       />
+      <p role="status" className="sr-only">
+        {upload.isPending && 'Checking your file'}
+        {value && `${value.original_name} added`}
+      </p>
       {message && <FieldError id={`${id}-error`}>{message}</FieldError>}
     </div>
   )

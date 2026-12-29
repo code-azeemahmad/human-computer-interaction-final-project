@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { ChevronDown, CircleCheck, RotateCcw } from 'lucide-react'
 import { useState } from 'react'
-import { useNavigate, useSearchParams } from 'react-router'
+import { useSearchParams } from 'react-router'
 import { Button, ButtonLink } from '../components/Button'
 import { Dialog } from '../components/Dialog'
 import { OrderSteps } from '../components/OrderSteps'
@@ -10,7 +10,6 @@ import { Alert, Empty, Loading, LoadError } from '../components/States'
 import { StatusTag } from '../components/Tags'
 import { Totals } from '../components/Totals'
 import { api, prescriptionUrl } from '../lib/api'
-import { useCart } from '../lib/cart'
 import { fullName, money, when } from '../lib/format'
 import type { Order } from '../lib/types'
 
@@ -78,18 +77,9 @@ function OrderDetails({ order }: { order: Order }) {
 }
 
 function OrderPanel({ order, isOpenAtStart }: { order: Order; isOpenAtStart: boolean }) {
-  const navigate = useNavigate()
-  const { quantityOf, setQuantity } = useCart()
   const [isOpen, setIsOpen] = useState(isOpenAtStart)
   const [isCancelling, setIsCancelling] = useState(false)
   const canCancel = order.status === 'awaiting_review' || order.status === 'confirmed'
-
-  function orderAgain() {
-    for (const { medicine, quantity } of order.items) {
-      setQuantity(medicine.id, Math.max(quantity, quantityOf(medicine.id)))
-    }
-    void navigate('/cart')
-  }
 
   return (
     <li className="rounded-panel border border-line bg-surface">
@@ -129,10 +119,14 @@ function OrderPanel({ order, isOpenAtStart }: { order: Order; isOpenAtStart: boo
             Cancel order
           </Button>
         )}
-        <Button size="small" aria-label={`Order ${order.number} again`} onClick={orderAgain}>
+        <ButtonLink
+          to={`/checkout?again=${order.id}`}
+          size="small"
+          aria-label={`Order again: ${order.number}`}
+        >
           <RotateCcw size={20} aria-hidden />
           Order again
-        </Button>
+        </ButtonLink>
       </div>
       {isOpen && <OrderDetails order={order} />}
       {isCancelling && <CancelDialog order={order} onClose={() => setIsCancelling(false)} />}

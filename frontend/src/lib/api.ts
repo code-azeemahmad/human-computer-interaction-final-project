@@ -90,6 +90,10 @@ export const api = {
   },
   placeOrder: (body: { lines: CartEntry[]; delivery: Delivery; prescription_id: number | null }) =>
     post<Order>('/orders', body),
+  lastDelivery: () =>
+    request<{ delivery: Delivery | null }>('/orders/last-delivery').then(
+      ({ delivery }) => delivery,
+    ),
   orders: () => request<{ items: Order[] }>('/orders').then(({ items }) => items),
   cancelOrder: (id: number) => post<Order>(`/orders/${id}/cancel`),
 
