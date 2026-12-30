@@ -22,3 +22,6 @@ report/student.json
 .DS_Store
 *.tsbuildinfo
 .vercel/
+
+# A4 sheet for printing, kept on this computer only
+print/
