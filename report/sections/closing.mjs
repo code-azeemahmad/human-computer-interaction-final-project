@@ -3,7 +3,7 @@ import { blank, facts, list, table } from "../helpers.mjs";
 
 const REPOSITORY =
   "https://github.com/code-azeemahmad/human-computer-interaction-final-project";
-const link = (address) => `<a href="${address}">${address}</a>`;
+const link = (address, words = address) => `<a href="${address}">${words}</a>`;
 
 export const links = ({ student }) => `
 <section id="s10">
@@ -15,8 +15,17 @@ export const links = ({ student }) => `
         ? link(student.figmaLink)
         : blank("", "Figma view link"),
     ],
+    ...(student.prototypeLink
+      ? [
+          [
+            "Clickable screens",
+            link(student.prototypeLink, "Start at S1 Shop in Figma"),
+          ],
+        ]
+      : []),
     ["Code", link(REPOSITORY)],
   ])}
+  <p>Page 1 of the design file has the site map, user flow, design standards and the GOMS comparison. Page 2 has the wireframes. Page 3 has the final screens, with one starting point for the customer and one for the pharmacist.</p>
   <h3>Run the website</h3>
   <p>You need uv (Python) and Node.js 22 or later. Use two terminals in the project folder.</p>
   <pre>cd backend
@@ -44,7 +53,7 @@ export const closing = ({ student }) => `
   <p>This is the project of one student.</p>
   <p>${blank(student.workDone, "Describe your own work: decisions, checks and changes")}</p>
   <h3>AI tools</h3>
-  <p><strong>Claude Code</strong> (Anthropic, model Claude Opus 5.6) was used throughout this project. It planned the work, wrote the back end, front end, tests and Figma plugin, drew the wireframes and diagrams, calculated the KLM times and drafted this report. The student chose the subject, the technologies, both output options and the user roles, and approved the plan.</p>
+  <p><strong>Claude Code</strong> (Anthropic, model Claude Opus 5.6) was used throughout this project. It planned the work, wrote the back end, front end and tests, built the Figma file through Figma's MCP server, drew the wireframes and diagrams, calculated the KLM times and drafted this report. The student chose the subject, the technologies, both output options and the user roles, and approved the plan.</p>
   <h3>Templates, UI kits, icons and fonts</h3>
   ${list([
     "Templates and UI kits: none. All components were made for this project.",
