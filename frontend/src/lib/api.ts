@@ -35,10 +35,29 @@ async function toApiError(response: Response): Promise<ApiError> {
   }
 }
 
+let lastCall: Promise<unknown> = Promise.resolve()
+
+/**
+ * Vercel starts another server when requests overlap, and each server has its own copy of the
+ * demo database. Sending one request at a time keeps a visitor on the server that knows them.
+ */
+function send(path: string, init?: RequestInit): Promise<Response> {
+  const call = () => fetch(`/api${path}`, init)
+  if (import.meta.env.VITE_ONE_REQUEST_AT_A_TIME !== '1') return call()
+  const response = lastCall.then(call)
+  lastCall = response
+    .then(
+      (answer) => answer.clone().arrayBuffer(),
+      () => undefined,
+    )
+    .catch(() => undefined)
+  return response
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let response: Response
   try {
-    response = await fetch(`/api${path}`, init)
+    response = await send(path, init)
   } catch {
     throw new ApiError(0, OFFLINE)
   }
