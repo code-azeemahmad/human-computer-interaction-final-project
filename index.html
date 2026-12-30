@@ -52,6 +52,7 @@ main section{padding-block:36px 48px}
 .form dl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:12px 0;border-top:1px solid var(--rule)}
 .form dt{color:var(--soft)}
 .form dd{font-weight:600;text-wrap:pretty}
+.form .download{width:fit-content;padding-inline:24px;margin-top:24px}
 
 .links{container-type:inline-size;background:var(--tint);padding-left:48px;padding-right:var(--gut)}
 .links ul{list-style:none;margin-top:16px}
@@ -75,6 +76,7 @@ main section{padding-block:36px 48px}
   main section{padding-block:28px 32px}
   .form dl div{grid-template-columns:112px minmax(0,1fr);gap:14px}
   .go{width:128px}
+  .form .download{width:100%}
 }
 @media(max-width:359px){
   .form dl div{grid-template-columns:minmax(0,1fr);gap:0}
@@ -103,6 +105,7 @@ main section{padding-block:36px 48px}
       <div><dt>Chosen option</dt><dd>Option B, front-end code. The same screens are also a clickable design (Option A).</dd></div>
       <div><dt>Tools</dt><dd>React and Tailwind CSS for the code, Figma for the design file</dd></div>
     </dl>
+    <a class="go download" href="report/build/2024-CS-63_HCI_Project.pdf" download>Download Report</a>
   </section>
 
   <section class="links" aria-labelledby="links">
