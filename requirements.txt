@@ -1,0 +1,5 @@
+# For Vercel only. Local work uses backend/pyproject.toml.
+argon2-cffi>=23.1
+fastapi>=0.115
+python-multipart>=0.0.20
+sqlalchemy>=2.0

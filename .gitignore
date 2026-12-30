@@ -21,3 +21,4 @@ backend/data/
 report/student.json
 .DS_Store
 *.tsbuildinfo
+.vercel/

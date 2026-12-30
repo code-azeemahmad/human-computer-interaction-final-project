@@ -36,6 +36,18 @@ Open http://localhost:5173.
 
 `uv run python -m app.seed --reset` puts the demo data back to its starting point. API documentation is at http://localhost:8000/docs.
 
+## Live site
+
+https://farooqpharmacy.vercel.app
+
+Deploy a new version from the project folder with `vercel deploy --prod`. The API runs from `api/index.py` and starts from the demo database in `backend/demo/`. Vercel does not keep changes: new accounts and orders last until it starts a new server, and two servers do not share them. Vercel also refuses uploads above about 4.5 MB.
+
+To make the demo database again, delete `backend/demo/` and run this in `backend/`:
+
+```bash
+FAROOQ_DATABASE_URL=sqlite:///demo/farooq.db FAROOQ_UPLOAD_DIR=demo/prescriptions uv run python -m app.seed
+```
+
 ## Screens
 
 | ID | Screen | Address | Who |
@@ -67,14 +79,20 @@ cd frontend && npm run build && FAROOQ_API=http://127.0.0.1:8011 npx vite previe
 
 ## Figma file
 
-`design/figma-plugin/` holds a small Figma plugin that draws the whole design file: site map, user flow, design standards, wireframes and the clickable final screens.
+https://www.figma.com/design/kb5BLY5WItGWi4sT4mHqv7
 
-1. In the Figma desktop app, create a new, empty design file.
-2. Open Plugins, Development, Import plugin from manifest, and choose `design/figma-plugin/manifest.json`.
-3. Run Plugins, Development, Farooq Pharmacy. It reports how many screens it drew.
-4. Select a starting point on page 3 and press Play to click through the design.
+| Page | Contents |
+|---|---|
+| 1 | Site map, user flow, design standards, before and after the GOMS changes |
+| 2 | Wireframes S1 to S7 |
+| 3 | Final screens and their states, with click links. Select a starting point and press Play. |
 
-After a change to the site, `npm run figma` in `frontend/` updates the plugin, and `npm run capture` takes the screenshots again. Both read the built site at http://localhost:4173, so run `npm run build && npx vite preview` and the back end first.
+The file is made from the same data as the website, in one of two ways:
+
+- **Figma website:** `node design/figma-pages.mjs <folder>` writes the pages as HTML, and Figma's MCP tool `html_to_figma` turns each frame into editable layers. Each click area is named after the screen it opens, so the links can be added from the names.
+- **Figma desktop app:** import `design/figma-plugin/manifest.json` under Plugins, Development, and run the plugin in an empty file. It needs a plan with more than three pages per file.
+
+After a change to the site, `npm run figma` in `frontend/` updates the design data, and `npm run capture` takes the screenshots again. Both read the built site at http://localhost:4173, so run `npm run build && npx vite preview` and the back end first.
 
 ## Report
 
@@ -87,6 +105,7 @@ Empty values appear in the PDF as yellow blanks. The navigation table, diagrams 
 
 | Folder | Contents |
 |---|---|
+| `api/` | Entry point for Vercel |
 | `backend/` | FastAPI and SQLite |
 | `frontend/` | React, TypeScript and Tailwind CSS |
 | `design/` | Colours and sizes, navigation and KLM data, shared by the code, the Figma file and the report |
