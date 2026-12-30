@@ -56,10 +56,9 @@ export const closing = ({ student }) => `
 <section id="s11">
   <h2>11. Work done, sources and AI tools</h2>
   <h3>Work done</h3>
-  <p>This is the project of one student.</p>
-  <p>${blank(student.workDone, "Describe your own work: decisions, checks and changes")}</p>
+  <p>This is the project of one student. ${blank(student.workDone, "Describe your own work: decisions, checks and changes")}</p>
   <h3>AI tools</h3>
-  <p><strong>Claude Code</strong> (Anthropic, model Claude Opus 5.6) was used throughout this project. It planned the work, wrote the back end, front end and tests, built the Figma file through Figma's MCP server, drew the wireframes and diagrams, calculated the KLM times and drafted this report. The student chose the subject, the technologies, both output options and the user roles, and approved the plan.</p>
+  <p><strong>Claude Code</strong> (Anthropic, model Claude Opus 5.6) was used throughout this project. It planned the work, wrote the back end, front end and tests, built the Figma file through Figma's MCP server, drew the wireframes and diagrams, calculated the KLM times and drafted this report. It also wrote the section “Work done” from the student's decisions and requests.</p>
   <h3>Templates, UI kits, icons and fonts</h3>
   ${list([
     "Templates and UI kits: none. All components were made for this project.",
@@ -72,8 +71,7 @@ export const closing = ({ student }) => `
     "Front end: React, React Router, TanStack Query, Tailwind CSS, TypeScript, Vite",
     "Back end: Python, FastAPI, SQLAlchemy, SQLite, argon2-cffi, Uvicorn, uv",
     "Checks: pytest, Ruff, Vitest, Testing Library, Playwright, axe, ESLint, Prettier",
-    "Design file: Figma",
-    "Hosting of the live website: Vercel",
+    "Design file: Figma. Hosting of the live website: Vercel",
   ])}
   <h3>Sources</h3>
   ${list(
