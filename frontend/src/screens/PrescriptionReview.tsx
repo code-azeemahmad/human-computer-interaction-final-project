@@ -69,7 +69,7 @@ function RejectDialog({ order, move, onClose }: RejectDialogProps) {
               key={text}
               type="button"
               aria-pressed={reason === text}
-              className="w-full rounded-control border border-line px-3 py-2 text-left hover:bg-page aria-pressed:border-gentian aria-pressed:bg-gentian-tint"
+              className="w-full rounded-control border border-line px-3 py-2 text-left hover:bg-page aria-pressed:border-violet aria-pressed:bg-violet-tint"
               onClick={() => setReason(text)}
             >
               {text}
@@ -125,7 +125,7 @@ function PrescriptionFile({ order }: { order: Order }) {
           href={url}
           target="_blank"
           rel="noreferrer"
-          className="text-gentian underline underline-offset-4"
+          className="text-violet underline underline-offset-4"
         >
           Open full size (new tab)
         </a>
@@ -241,7 +241,7 @@ export function PrescriptionReview() {
             key={status}
             type="button"
             aria-pressed={status === tab.status}
-            className="h-12 rounded-control border border-line bg-surface px-4 font-semibold hover:bg-gentian-tint aria-pressed:border-gentian aria-pressed:bg-gentian-tint aria-pressed:text-gentian"
+            className="h-12 rounded-control border border-line bg-surface px-4 font-semibold hover:bg-violet-tint aria-pressed:border-violet aria-pressed:bg-violet-tint aria-pressed:text-violet"
             onClick={() => {
               setParams({ status })
               setOutcome({ text: '' })
@@ -275,7 +275,7 @@ export function PrescriptionReview() {
                 <button
                   type="button"
                   aria-pressed={order.id === selected.id}
-                  className="w-full rounded-control border border-line bg-surface p-4 text-left hover:bg-gentian-tint aria-pressed:border-gentian aria-pressed:bg-gentian-tint"
+                  className="w-full rounded-control border border-line bg-surface p-4 text-left hover:bg-violet-tint aria-pressed:border-violet aria-pressed:bg-violet-tint"
                   onClick={() => setSelectedId(order.id)}
                 >
                   <span className="block font-semibold">{order.number}</span>

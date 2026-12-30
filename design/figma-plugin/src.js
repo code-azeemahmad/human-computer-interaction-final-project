@@ -289,7 +289,7 @@ function drawStandards(page, x, y) {
       wraps: true,
     });
     const style = figma.createPaintStyle();
-    style.name = `Gentian/${name}`;
+    style.name = `Farooq/${name}`;
     style.paints = [toPaint(value)];
   });
 
@@ -307,7 +307,7 @@ function drawStandards(page, x, y) {
       color: ink,
     });
     const style = figma.createTextStyle();
-    style.name = `Gentian/${name}`;
+    style.name = `Farooq/${name}`;
     style.fontName = fontFor(weight);
     style.fontSize = size;
     style.lineHeight = { unit: "PIXELS", value: line };
@@ -319,7 +319,7 @@ function drawStandards(page, x, y) {
   for (const size of spacing) {
     addRect(
       frame,
-      { x: left, y: 880, w: size, h: size, fill: color.gentian.value },
+      { x: left, y: 880, w: size, h: size, fill: color.violet.value },
       `Space ${size}`,
     );
     addText(frame, {
@@ -336,8 +336,8 @@ function drawStandards(page, x, y) {
 
   heading("Buttons and fields", 1000);
   const buttons = [
-    ["Main action", color.gentian.value, color.surface.value, null],
-    ["Quiet action", color["gentian-tint"].value, color.gentian.value, null],
+    ["Main action", color.violet.value, color.surface.value, null],
+    ["Quiet action", color["violet-tint"].value, color.violet.value, null],
     ["Outline action", color.surface.value, ink, color["field-line"].value],
     ["Cancel or refuse", color.danger.value, color.surface.value, null],
     ["Not available", color.line.value, color["ink-soft"].value, null],

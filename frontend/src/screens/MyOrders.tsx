@@ -58,7 +58,7 @@ function OrderDetails({ order }: { order: Order }) {
             href={prescriptionUrl(order.prescription.id)}
             target="_blank"
             rel="noreferrer"
-            className="mt-3 inline-block text-gentian underline underline-offset-4"
+            className="mt-3 inline-block text-violet underline underline-offset-4"
           >
             View prescription (opens in a new tab)
           </a>

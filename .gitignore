@@ -17,9 +17,7 @@ test-results/
 .env.*
 !.env.example
 backend/data/
-# Report with personal details stays local
+# Details for the title page. The finished report in report/build/ is tracked.
 report/student.json
-report/build/
-*_HCI_Project.pdf
 .DS_Store
 *.tsbuildinfo

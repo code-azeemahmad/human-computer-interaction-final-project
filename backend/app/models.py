@@ -97,7 +97,7 @@ class Order(Base):
 
     @property
     def number(self) -> str:
-        return f"GP-{1000 + self.id}"
+        return f"FP-{1000 + self.id}"
 
     @property
     def total_paisa(self) -> int:

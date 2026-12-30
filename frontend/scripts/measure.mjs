@@ -51,7 +51,7 @@ const browser = await chromium.launch()
 try {
   const page = await browser.newPage()
   await page.request.post(`${BASE}/api/auth/sign-in`, {
-    data: { email: 'ayesha@example.com', password: 'gentian-demo' },
+    data: { email: 'ayesha@example.com', password: 'farooq-demo' },
   })
   await oneRun(page) // The first run warms up the server and browser.
   const runs = []

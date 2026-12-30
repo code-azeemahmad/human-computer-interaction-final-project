@@ -2,8 +2,8 @@ import type { ButtonHTMLAttributes } from 'react'
 import { Link, type LinkProps } from 'react-router'
 
 const VARIANTS = {
-  primary: 'bg-gentian text-surface hover:bg-gentian-dark',
-  quiet: 'bg-gentian-tint text-gentian hover:bg-line',
+  primary: 'bg-violet text-surface hover:bg-violet-dark',
+  quiet: 'bg-violet-tint text-violet hover:bg-line',
   outline: 'border border-field-line bg-surface text-ink hover:bg-page',
   danger: 'bg-danger text-surface hover:opacity-90',
 }

@@ -21,7 +21,7 @@ async def refuse_large_requests(request: Request, call_next):
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
-    application = FastAPI(title="Gentian Pharmacy API", version="1.0.0")
+    application = FastAPI(title="Farooq Pharmacy API", version="1.0.0")
     application.state.settings = settings or Settings()
     application.state.session_factory = create_session_factory(
         application.state.settings.database_url

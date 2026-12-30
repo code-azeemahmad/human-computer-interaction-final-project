@@ -25,8 +25,8 @@ function shapeOf(name) {
   if (medicine) return name.replace(medicine, 'MEDICINE')
   if (categories.some((category) => name.startsWith(category.name))) return 'CATEGORY'
   return name
-    .replace(/^(GP-)\d+.*/, '$1')
-    .replace(/GP-\d+/, 'GP-')
+    .replace(/^(FP-)\d+.*/, '$1')
+    .replace(/FP-\d+/, 'FP-')
     .replace(/^(prescription\.jpg added).*/, 'Choose prescription file')
 }
 

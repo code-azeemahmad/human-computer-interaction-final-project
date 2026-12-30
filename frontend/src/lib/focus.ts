@@ -16,3 +16,12 @@ export function useFocusAfterSwap(shown: boolean) {
   }, [shown])
   return { box, follow: () => (isFollowing.current = true) }
 }
+
+/** For a form: moves the focus to the first wrong field once a new error is on the screen. */
+export function useFocusOnError(error: Error | null) {
+  const form = useRef<HTMLFormElement>(null)
+  useEffect(() => {
+    if (error) form.current?.querySelector<HTMLElement>('[aria-invalid=true]')?.focus()
+  }, [error])
+  return form
+}

@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { type FormEvent, type ReactNode, useRef, useState } from 'react'
+import { type FormEvent, type ReactNode, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import { Button, ButtonLink } from '../components/Button'
 import { Field } from '../components/Field'
@@ -9,6 +9,7 @@ import { Alert, Empty, Loading, LoadError } from '../components/States'
 import { Totals } from '../components/Totals'
 import { api, ApiError } from '../lib/api'
 import { useCart } from '../lib/cart'
+import { useFocusOnError } from '../lib/focus'
 import { fullName, money, problemText } from '../lib/format'
 import { useUser } from '../lib/session'
 import type { CartEntry, CheckedCart, Delivery, Prescription } from '../lib/types'
@@ -116,7 +117,6 @@ function CheckoutForm({ cart, source, saved }: CheckoutFormProps) {
   const fillCart = useFillCart(source)
   const navigate = useNavigate()
   const queryClient = useQueryClient()
-  const form = useRef<HTMLFormElement>(null)
   const [prescription, setPrescription] = useState<Prescription | null>(null)
   const [isEditing, setIsEditing] = useState(!saved)
   const [delivery, setDelivery] = useState<Delivery>(
@@ -137,11 +137,8 @@ function CheckoutForm({ cart, source, saved }: CheckoutFormProps) {
       void queryClient.invalidateQueries({ queryKey: ['medicines'] })
       void queryClient.invalidateQueries({ queryKey: ['last-delivery'] })
     },
-    onError: () =>
-      requestAnimationFrame(() =>
-        form.current?.querySelector<HTMLElement>('[aria-invalid=true]')?.focus(),
-      ),
   })
+  const form = useFocusOnError(order.error)
   const errors = order.error instanceof ApiError ? order.error.fields : {}
   const isCartChanged = order.error instanceof ApiError && order.error.status === CART_CHANGED
 

@@ -7,7 +7,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
-logger = logging.getLogger("gentian")
+logger = logging.getLogger("farooq")
 
 
 class AppError(Exception):

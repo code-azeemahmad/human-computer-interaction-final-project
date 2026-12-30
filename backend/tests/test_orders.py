@@ -19,7 +19,7 @@ def test_order_without_prescription_is_confirmed(app, sign_in, ids):
     order = response.json()
     assert order["status"] == "confirmed"
     assert order["total_paisa"] == 21000
-    assert order["number"].startswith("GP-")
+    assert order["number"].startswith("FP-")
     assert stock_of(app, ids["paracetamol-500"]) == 8
 
 

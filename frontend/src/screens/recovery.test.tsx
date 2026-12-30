@@ -34,7 +34,7 @@ test('follows the cart when another tab changes it', async () => {
   openApp('/')
   expect(await screen.findByRole('link', { name: cartWith(2) })).toBeInTheDocument()
   act(() => {
-    window.dispatchEvent(new StorageEvent('storage', { key: 'gentian-cart', newValue: '[]' }))
+    window.dispatchEvent(new StorageEvent('storage', { key: 'farooq-cart', newValue: '[]' }))
   })
   expect(screen.getByRole('link', { name: cartWith(0) })).toBeInTheDocument()
 })
@@ -65,7 +65,7 @@ test('keeps the focus on the control that replaces Add to cart, and back', async
 test('stops saying that an order is being packed after it was cancelled', async () => {
   mockApi({ ...signedIn, 'GET /orders': { items: [makeOrder({ status: 'cancelled' })] } })
   openApp('/orders?placed=7')
-  expect(await screen.findByRole('heading', { name: /GP-1007/ })).toBeInTheDocument()
+  expect(await screen.findByRole('heading', { name: /FP-1007/ })).toBeInTheDocument()
   expect(screen.queryByText(/packing it now/)).not.toBeInTheDocument()
 })
 
@@ -106,7 +106,7 @@ describe('checkout', () => {
 })
 
 test('tells the pharmacist when the customer cancelled the order first', async () => {
-  let items = [makeOrder({ status: 'awaiting_review' }), makeOrder({ id: 8, number: 'GP-1008' })]
+  let items = [makeOrder({ status: 'awaiting_review' }), makeOrder({ id: 8, number: 'FP-1008' })]
   mockApi({
     'GET /auth/me': { user: pharmacist },
     'GET /pharmacist/orders': () => ({ items, counts: {} }),
@@ -117,8 +117,8 @@ test('tells the pharmacist when the customer cancelled the order first', async (
   })
   const user = openApp('/review')
   await user.click(await screen.findByRole('button', { name: 'Approve order' }))
-  await screen.findByRole('heading', { name: 'Order GP-1008' })
+  await screen.findByRole('heading', { name: 'Order FP-1008' })
   expect(
-    screen.getByText('GP-1007: This order can no longer make that change.'),
+    screen.getByText('FP-1007: This order can no longer make that change.'),
   ).toBeInTheDocument()
 })

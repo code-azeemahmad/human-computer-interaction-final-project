@@ -8,6 +8,7 @@ import {
   mockApi,
   openApp,
   pharmacist,
+  runFramesAtOnce,
 } from '../test/helpers'
 
 const address = () => screen.getByTestId('address').textContent
@@ -27,7 +28,7 @@ describe('S5 My orders', () => {
     })
     mockApi({ ...signedIn, 'GET /orders': { items: [order] } })
     const user = openApp('/orders')
-    await user.click(await screen.findByRole('button', { name: 'Details of order GP-1007' }))
+    await user.click(await screen.findByRole('button', { name: 'Details of order FP-1007' }))
     expect(screen.getByText('Reason: Too blurry')).toBeInTheDocument()
     expect(screen.getByText('Sent to pharmacist')).toBeInTheDocument()
     expect(screen.queryByText('Delivered')).not.toBeInTheDocument()
@@ -42,12 +43,12 @@ describe('S5 My orders', () => {
       'POST /orders/7/cancel': () => (order = makeOrder({ status: 'cancelled' })),
     })
     const user = openApp('/orders')
-    await user.click(await screen.findByRole('button', { name: 'Cancel order GP-1007' }))
+    await user.click(await screen.findByRole('button', { name: 'Cancel order FP-1007' }))
     await user.click(screen.getByRole('button', { name: 'Keep order' }))
     expect(server.calls('POST /orders/7/cancel')).toHaveLength(0)
 
-    await user.click(screen.getByRole('button', { name: 'Cancel order GP-1007' }))
-    const dialog = screen.getByRole('dialog', { name: 'Cancel order GP-1007?' })
+    await user.click(screen.getByRole('button', { name: 'Cancel order FP-1007' }))
+    const dialog = screen.getByRole('dialog', { name: 'Cancel order FP-1007?' })
     await user.click(within(dialog).getByRole('button', { name: 'Cancel order' }))
     expect(await screen.findByText('Cancelled')).toBeInTheDocument()
   })
@@ -59,7 +60,7 @@ describe('S5 My orders', () => {
       'POST /orders/7/cancel': failure(409, 'This order can no longer make that change.'),
     })
     const user = openApp('/orders')
-    await user.click(await screen.findByRole('button', { name: 'Cancel order GP-1007' }))
+    await user.click(await screen.findByRole('button', { name: 'Cancel order FP-1007' }))
     await user.click(
       within(screen.getByRole('dialog')).getByRole('button', { name: 'Cancel order' }),
     )
@@ -96,6 +97,7 @@ describe('S6 Sign in', () => {
   })
 
   test('creates an account and marks bad fields', async () => {
+    runFramesAtOnce()
     let isUsed = true
     mockApi({
       'GET /medicines': EMPTY_SHOP,
@@ -148,7 +150,7 @@ describe('S7 Prescription review', () => {
   })
   const second = makeOrder({
     id: 8,
-    number: 'GP-1008',
+    number: 'FP-1008',
     status: 'awaiting_review',
     prescription: { id: 5, original_name: 'rx.pdf', media_type: 'application/pdf' },
   })
@@ -167,12 +169,12 @@ describe('S7 Prescription review', () => {
     const user = openApp('/review')
     expect(await screen.findByAltText('Prescription from Ayesha Khan')).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Approve order' }))
-    expect(await screen.findByText('GP-1007 is approved.')).toBeInTheDocument()
+    expect(await screen.findByText('FP-1007 is approved.')).toBeInTheDocument()
     expect(server.lastBody('POST /pharmacist/orders/7/status')).toEqual({
       to: 'confirmed',
       reason: null,
     })
-    expect(await screen.findByRole('heading', { name: 'Order GP-1008' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Order FP-1008' })).toBeInTheDocument()
     expect(screen.getByTitle('Prescription')).toBeInTheDocument()
   })
 
@@ -186,7 +188,7 @@ describe('S7 Prescription review', () => {
           : failure(422, 'x', { reason: 'Write a reason.' }),
     })
     const user = openApp('/review')
-    await user.click(await screen.findByRole('button', { name: /GP-1008/ }))
+    await user.click(await screen.findByRole('button', { name: /FP-1008/ }))
     await user.click(screen.getByRole('button', { name: 'Do not approve' }))
     const dialog = screen.getByRole('dialog')
     await user.click(within(dialog).getByRole('button', { name: 'Do not approve' }))
@@ -194,13 +196,13 @@ describe('S7 Prescription review', () => {
 
     await user.click(within(dialog).getByRole('button', { name: /out of date/ }))
     await user.click(within(dialog).getByRole('button', { name: 'Do not approve' }))
-    expect(await screen.findByText('GP-1008 was not approved.')).toBeInTheDocument()
+    expect(await screen.findByText('FP-1008 was not approved.')).toBeInTheDocument()
     expect(server.lastBody('POST /pharmacist/orders/8/status').reason).toMatch(/out of date/)
   })
 
   test.each([
-    ['To send', 'confirmed', 'Send for delivery', 'GP-1007 is out for delivery.'],
-    ['On the way', 'out_for_delivery', 'Mark as delivered', 'GP-1007 is delivered.'],
+    ['To send', 'confirmed', 'Send for delivery', 'FP-1007 is out for delivery.'],
+    ['On the way', 'out_for_delivery', 'Mark as delivered', 'FP-1007 is delivered.'],
   ] as const)('%s moves the order along', async (tab, status, action, message) => {
     mockApi({
       ...signedIn,

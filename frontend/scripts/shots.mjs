@@ -2,7 +2,7 @@
 // Uses the demo data and changes nothing in it: finished actions are answered by the browser.
 
 export const BASE = process.env.BASE ?? 'http://localhost:4173'
-const PASSWORD = 'gentian-demo'
+const PASSWORD = 'farooq-demo'
 const DESKTOP = { width: 1440, height: 900 }
 const PHONE = { width: 390, height: 844 }
 const PARACETAMOL = 'paracetamol-500-mg-tablet'
@@ -29,7 +29,7 @@ const withCart = async (page, ...entries) => {
     quantity,
   }))
   const text = JSON.stringify(lines)
-  await page.addInitScript((cart) => localStorage.setItem('gentian-cart', cart), text)
+  await page.addInitScript((cart) => localStorage.setItem('farooq-cart', cart), text)
 }
 const BOTH = [
   [PARACETAMOL, 2],
@@ -174,7 +174,7 @@ export const SHOTS = {
   'S5-details': {
     path: '/orders',
     before: asCustomer,
-    after: (page) => page.getByRole('button', { name: 'Details of order GP-1002' }).click(),
+    after: (page) => page.getByRole('button', { name: 'Details of order FP-1002' }).click(),
   },
   'S5-placed': {
     path: '/orders?placed=3',
@@ -190,7 +190,7 @@ export const SHOTS = {
       await asCustomer(page)
       await showNewOrder(page)
     },
-    after: (page) => page.getByRole('button', { name: /^Cancel order GP-/ }).click(),
+    after: (page) => page.getByRole('button', { name: /^Cancel order FP-/ }).click(),
   },
   'S5-cancelled': {
     path: '/orders',
@@ -225,14 +225,14 @@ export const SHOTS = {
   'S7-second-order': {
     path: '/review',
     before: asPharmacist,
-    after: (page) => page.getByRole('button', { name: /^GP-1005/ }).click(),
+    after: (page) => page.getByRole('button', { name: /^FP-1005/ }).click(),
   },
   'S7-approved': {
     path: '/review',
     before: pretendDecision,
     after: async (page) => {
       await button(page, 'Approve order').click()
-      await page.getByRole('heading', { name: 'Order GP-1005' }).waitFor()
+      await page.getByRole('heading', { name: 'Order FP-1005' }).waitFor()
     },
   },
   'S7-reject-dialog': { path: '/review', before: asPharmacist, after: refuse },
@@ -242,7 +242,7 @@ export const SHOTS = {
     after: async (page) => {
       await refuse(page)
       await inDialog(page, 'Do not approve').click()
-      await page.getByRole('heading', { name: 'Order GP-1005' }).waitFor()
+      await page.getByRole('heading', { name: 'Order FP-1005' }).waitFor()
     },
   },
   'S7-to-send-empty': { path: '/review?status=confirmed', before: asPharmacist },

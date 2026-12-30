@@ -22,11 +22,11 @@ export function PrescriptionUpload({ value, onChange, error }: PrescriptionUploa
     <div>
       <label
         htmlFor={id}
-        className={`flex items-center gap-4 rounded-control border-2 border-dashed p-4 focus-within:outline-3 focus-within:outline-gentian hover:bg-page ${message ? 'border-danger' : 'border-field-line'}`}
+        className={`flex items-center gap-4 rounded-control border-2 border-dashed p-4 focus-within:outline-3 focus-within:outline-violet hover:bg-page ${message ? 'border-danger' : 'border-field-line'}`}
       >
         <Icon
           size={24}
-          className={`shrink-0 ${value ? 'text-success' : 'text-gentian'} ${upload.isPending ? 'animate-spin' : ''}`}
+          className={`shrink-0 ${value ? 'text-success' : 'text-violet'} ${upload.isPending ? 'animate-spin' : ''}`}
           aria-hidden
         />
         <span>
@@ -38,7 +38,7 @@ export function PrescriptionUpload({ value, onChange, error }: PrescriptionUploa
             </>
           )}
           {!upload.isPending && !value && (
-            <strong className="font-semibold text-gentian">Choose prescription file</strong>
+            <strong className="font-semibold text-violet">Choose prescription file</strong>
           )}
           <span className="block text-small text-ink-soft">JPG, PNG or PDF, up to 5 MB</span>
         </span>

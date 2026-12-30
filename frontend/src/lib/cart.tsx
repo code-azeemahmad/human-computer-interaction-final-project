@@ -1,7 +1,7 @@
 import { createContext, type ReactNode, use, useEffect, useMemo, useState } from 'react'
 import type { CartEntry } from './types'
 
-const STORAGE_KEY = 'gentian-cart'
+const STORAGE_KEY = 'farooq-cart'
 
 function isEntry(value: unknown): value is CartEntry {
   const entry = value as CartEntry | null

@@ -10,7 +10,7 @@ import { Dialog } from './Dialog'
 import { Alert } from './States'
 
 const ITEM =
-  'flex h-12 items-center gap-2 rounded-control px-4 font-semibold hover:bg-gentian-tint aria-[current=page]:bg-gentian-tint aria-[current=page]:text-gentian'
+  'flex h-12 items-center gap-2 rounded-control px-4 font-semibold hover:bg-violet-tint aria-[current=page]:bg-violet-tint aria-[current=page]:text-violet'
 
 const PUBLIC_DATA = new Set<unknown>(['me', 'medicines', 'medicine'])
 
@@ -60,7 +60,7 @@ function CartLink() {
       Cart
       <span
         aria-live="polite"
-        className="min-w-7 rounded-control bg-gentian px-2 text-center text-small leading-6 font-semibold text-surface tabular-nums"
+        className="min-w-7 rounded-control bg-violet px-2 text-center text-small leading-6 font-semibold text-surface tabular-nums"
       >
         {packs} <span className="sr-only">{packs === 1 ? 'pack' : 'packs'}</span>
       </span>
@@ -84,7 +84,7 @@ export function TopBar() {
       <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-2 px-4 py-3 md:h-[72px] md:py-0">
         <Link to="/" className="mr-6 flex h-12 items-center gap-3 text-subheading font-bold">
           <img src="/icon.svg" alt="" className="size-9" />
-          Gentian Pharmacy
+          Farooq Pharmacy
         </Link>
         <Button
           variant="outline"

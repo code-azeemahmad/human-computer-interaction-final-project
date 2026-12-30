@@ -13,7 +13,7 @@ export function OrderSteps({ order }: { order: Order }) {
     <ol className="flex flex-col gap-3">
       {order.events.map((event) => (
         <li key={event.status} className="flex gap-3">
-          <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-gentian text-surface">
+          <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-violet text-surface">
             <Check size={14} strokeWidth={3} aria-hidden />
           </span>
           <div>

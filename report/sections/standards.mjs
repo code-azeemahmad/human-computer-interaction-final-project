@@ -105,7 +105,7 @@ export const standards = ({ tokens }) => {
   <h2>8. Design standards and principles</h2>
   <p>One file holds all values below. The website and the Figma file are both built from it, so every screen follows the same set.</p>
   <h3>Colours</h3>
-  <p>The main colour is the violet of gentian violet, an old antiseptic dye that also gives the pharmacy its name. Amber stands for prescriptions, green for success and red for errors. Colour never carries a meaning alone: a word or an icon is always next to it.</p>
+  <p>The main colour is violet, which stands clearly apart from the colours that carry a meaning. Amber stands for prescriptions, green for success and red for errors. Colour never carries a meaning alone: a word or an icon is always next to it.</p>
   <ul class="colours">${colours.join("")}</ul>
   <h3>Contrast</h3>
   <p>The brief asks for 4.5:1 or higher. The lowest value of the ${pairs.length} text and background pairs in use is ${lowest.toFixed(2)}:1.</p>

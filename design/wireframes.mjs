@@ -20,7 +20,7 @@ const topBar = (current, last = "Sign in", pharmacist = false) => {
   return [
     line(0, 72, 1440),
     image(LEFT, 18, 36, 36),
-    text(184, 24, "Gentian Pharmacy", 170),
+    text(184, 24, "Farooq Pharmacy", 170),
     ...items.map((name, index) =>
       item(
         name === current ? "current" : "tag",

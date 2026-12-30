@@ -344,7 +344,7 @@ wheels = [
 ]
 
 [[package]]
-name = "gentian-pharmacy-api"
+name = "farooq-pharmacy-api"
 version = "1.0.0"
 source = { virtual = "." }
 dependencies = [

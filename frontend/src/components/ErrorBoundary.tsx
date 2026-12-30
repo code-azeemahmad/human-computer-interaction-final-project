@@ -15,7 +15,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, { hasFaile
         <h1 className="mb-4 text-title">This page stopped working</h1>
         <p>
           Your cart is saved.{' '}
-          <a href="/" className="text-gentian underline underline-offset-4">
+          <a href="/" className="text-violet underline underline-offset-4">
             Go back to the shop
           </a>
         </p>

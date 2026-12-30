@@ -1,4 +1,6 @@
-# Gentian Pharmacy
+# Farooq Pharmacy
+
+By Muhammad Azeem Ahmad, 2024-CS-63, Section B.
 
 Pharmacy website for the CS 301 Intro to HCI project (UET Lahore, Fall 2026). Customers search for medicines, order them and follow the delivery. A pharmacist checks every prescription before an order is sent.
 
@@ -29,8 +31,8 @@ Open http://localhost:5173.
 
 | Demo account | Email | Password |
 |---|---|---|
-| Customer | `ayesha@example.com` | `gentian-demo` |
-| Pharmacist | `pharmacist@example.com` | `gentian-demo` |
+| Customer | `ayesha@example.com` | `farooq-demo` |
+| Pharmacist | `pharmacist@example.com` | `farooq-demo` |
 
 `uv run python -m app.seed --reset` puts the demo data back to its starting point. API documentation is at http://localhost:8000/docs.
 
@@ -59,8 +61,8 @@ The browser tests start their own servers and use a separate database. The first
 The browser tests take a server that already runs on port 8011 (API) or 4183 (site). On WSL, start both first if the tests seem to wait forever:
 
 ```bash
-cd backend && export GENTIAN_DATABASE_URL=sqlite:///data/e2e.db GENTIAN_UPLOAD_DIR=data/e2e-prescriptions && uv run python -m app.seed --reset && uv run uvicorn --factory app.main:create_app --port 8011
-cd frontend && npm run build && GENTIAN_API=http://127.0.0.1:8011 npx vite preview --port 4183
+cd backend && export FAROOQ_DATABASE_URL=sqlite:///data/e2e.db FAROOQ_UPLOAD_DIR=data/e2e-prescriptions && uv run python -m app.seed --reset && uv run uvicorn --factory app.main:create_app --port 8011
+cd frontend && npm run build && FAROOQ_API=http://127.0.0.1:8011 npx vite preview --port 4183
 ```
 
 ## Figma file
@@ -69,7 +71,7 @@ cd frontend && npm run build && GENTIAN_API=http://127.0.0.1:8011 npx vite previ
 
 1. In the Figma desktop app, create a new, empty design file.
 2. Open Plugins, Development, Import plugin from manifest, and choose `design/figma-plugin/manifest.json`.
-3. Run Plugins, Development, Gentian Pharmacy. It reports how many screens it drew.
+3. Run Plugins, Development, Farooq Pharmacy. It reports how many screens it drew.
 4. Select a starting point on page 3 and press Play to click through the design.
 
 After a change to the site, `npm run figma` in `frontend/` updates the plugin, and `npm run capture` takes the screenshots again. Both read the built site at http://localhost:4173, so run `npm run build && npx vite preview` and the back end first.

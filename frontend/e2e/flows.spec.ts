@@ -16,8 +16,8 @@ async function fillDelivery(page: Page) {
 }
 
 async function orderNumber(page: Page) {
-  const text = await page.getByText(/^Order GP-\d+ is placed/).textContent()
-  return text!.match(/GP-\d+/)![0]
+  const text = await page.getByText(/^Order FP-\d+ is placed/).textContent()
+  return text!.match(/FP-\d+/)![0]
 }
 
 /** The user flow in the report: a guest orders a prescription medicine. */
@@ -145,7 +145,7 @@ test('order again uses the saved details and needs one click', async ({ page }) 
   await page.getByRole('link', { name: /^Order again/ }).click()
   await expect(page.getByText('House 5, Street 9, Gulberg, Lahore')).toBeVisible()
   await page.getByRole('button', { name: 'Place order' }).click()
-  await expect(page.getByRole('heading', { level: 2, name: /^Order GP-/ })).toHaveCount(2)
+  await expect(page.getByRole('heading', { level: 2, name: /^Order FP-/ })).toHaveCount(2)
 })
 
 for (const { id, path, role } of navigation.screens) {

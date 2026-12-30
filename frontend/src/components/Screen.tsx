@@ -19,7 +19,7 @@ interface ScreenProps {
 
 export function Screen({ id, title, trail, band, children }: ScreenProps) {
   useEffect(() => {
-    document.title = `${title} | Gentian Pharmacy`
+    document.title = `${title} | Farooq Pharmacy`
   }, [title])
 
   return (
@@ -31,7 +31,7 @@ export function Screen({ id, title, trail, band, children }: ScreenProps) {
             <ol className="flex flex-wrap items-center gap-2 text-small">
               {trail.map(({ label, to }) => (
                 <li key={to} className="flex items-center gap-2">
-                  <Link to={to} className="text-gentian underline underline-offset-4">
+                  <Link to={to} className="text-violet underline underline-offset-4">
                     {label}
                   </Link>
                   <ChevronRight size={16} className="text-ink-soft" aria-hidden />

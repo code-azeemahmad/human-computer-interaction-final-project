@@ -26,7 +26,7 @@ uv run uvicorn --factory app.main:create_app</pre>
   <pre>cd frontend
 npm install
 npm run dev</pre>
-  <p>Then open http://localhost:5173. The password of both demo accounts is <code>gentian-demo</code>.</p>
+  <p>Then open http://localhost:5173. The password of both demo accounts is <code>farooq-demo</code>.</p>
   ${table(
     ["Account", "Email"],
     [

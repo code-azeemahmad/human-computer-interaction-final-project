@@ -16,7 +16,7 @@ from app.schemas import LineIn
 from app.security import hash_password
 from app.services.cart import check_cart
 
-DEMO_PASSWORD = "gentian-demo"  # noqa: S105 - public demo login, listed in the README
+DEMO_PASSWORD = "farooq-demo"  # noqa: S105 - public demo login, listed in the README
 SAMPLE_PRESCRIPTION = Path(__file__).parent / "sample_data" / "sample-prescription.png"
 
 AYESHA_DELIVERY = {

@@ -10,7 +10,7 @@ interface QuantityPickerProps {
 }
 
 const BUTTON =
-  'grid size-10 place-items-center rounded-control bg-gentian-tint text-gentian hover:bg-line disabled:bg-page disabled:text-ink-soft disabled:cursor-not-allowed'
+  'grid size-10 place-items-center rounded-control bg-violet-tint text-violet hover:bg-line disabled:bg-page disabled:text-ink-soft disabled:cursor-not-allowed'
 
 export function QuantityPicker({
   medicine,

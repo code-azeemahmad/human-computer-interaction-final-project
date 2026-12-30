@@ -21,7 +21,7 @@ type Control = (typeof navigation.controls)[number] & {
 // Each dialog: the screen it opens from, the button that opens it, and its title.
 const DIALOGS: Record<string, { from: string; opener: RegExp; title: RegExp }> = {
   'Sign out dialog': { from: 'S1', opener: /^Sign out/, title: /^Sign out\?/ },
-  'Cancel order dialog': { from: 'S5', opener: /^Cancel order GP-/, title: /^Cancel order/ },
+  'Cancel order dialog': { from: 'S5', opener: /^Cancel order FP-/, title: /^Cancel order/ },
   'Reject dialog': { from: 'S7', opener: /^Do not approve$/, title: /^Do not approve/ },
 }
 const ACCOUNTS: Record<string, string> = {
@@ -116,7 +116,7 @@ for (const row of navigation.controls as Control[]) {
     }
     const control =
       row.order && !dialog
-        ? page.getByRole('button', { name: /^Cancel order GP-/ }).first()
+        ? page.getByRole('button', { name: /^Cancel order FP-/ }).first()
         : findControl(scope, row)
     if (row.first) await page.getByRole('button', { name: row.first }).first().click()
     if (row.opens.endsWith('new tab')) {

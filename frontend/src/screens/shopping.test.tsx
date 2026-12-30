@@ -12,6 +12,7 @@ import {
   paracetamol,
   pharmacist,
   putInCart,
+  runFramesAtOnce,
 } from '../test/helpers'
 
 const LIST = {
@@ -185,7 +186,7 @@ describe('S4 Checkout', () => {
     expect(await screen.findByText(/House 12, Model Town/)).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Place order' }))
 
-    expect(await screen.findByText('Order GP-1007 is placed.')).toBeInTheDocument()
+    expect(await screen.findByText('Order FP-1007 is placed.')).toBeInTheDocument()
     expect(server.lastBody('POST /orders')).toEqual({
       lines: [{ medicine_id: 1, quantity: 1 }],
       delivery,
@@ -224,7 +225,7 @@ describe('S4 Checkout', () => {
 
     await user.click(await screen.findByRole('link', { name: 'Sign in' }))
     await user.type(screen.getByLabelText('Email'), 'omar@example.com')
-    await user.type(screen.getByLabelText('Password'), 'gentian-demo')
+    await user.type(screen.getByLabelText('Password'), 'farooq-demo')
     await user.click(screen.getAllByRole('button', { name: 'Sign in' }).at(-1)!)
     await screen.findByText('Omar Malik')
     await user.click(screen.getByRole('link', { name: cartWith(1) }))
@@ -235,6 +236,7 @@ describe('S4 Checkout', () => {
   })
 
   test('shows field errors and moves to the first one', async () => {
+    runFramesAtOnce()
     putInCart(paracetamol)
     mockApi({
       ...signedIn,
@@ -297,10 +299,10 @@ describe('S4 Checkout', () => {
       'POST /orders': order,
     })
     const user = openApp('/orders')
-    await user.click(await screen.findByRole('link', { name: 'Order again: GP-1007' }))
+    await user.click(await screen.findByRole('link', { name: 'Order again: FP-1007' }))
     await user.click(await screen.findByRole('button', { name: 'Place order' }))
 
-    expect(await screen.findByText('Order GP-1007 is placed.')).toBeInTheDocument()
+    expect(await screen.findByText('Order FP-1007 is placed.')).toBeInTheDocument()
     expect(server.lastBody('POST /orders').lines).toEqual([{ medicine_id: 1, quantity: 2 }])
     expect(screen.getByRole('link', { name: cartWith(1) })).toBeInTheDocument()
   })

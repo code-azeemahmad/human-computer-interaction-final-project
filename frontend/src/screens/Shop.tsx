@@ -110,7 +110,7 @@ function Shelf({ medicine }: { medicine: Medicine }) {
         <h3 className="text-subheading">
           <Link
             to={`/medicines/${medicine.slug}`}
-            className="underline-offset-4 hover:text-gentian hover:underline"
+            className="underline-offset-4 hover:text-violet hover:underline"
           >
             {medicine.name} {medicine.strength}
           </Link>
@@ -159,7 +159,7 @@ interface FiltersProps {
 
 function Filters({ list, filters, onChange }: FiltersProps) {
   const row =
-    'flex w-full items-center justify-between gap-2 rounded-control px-3 py-2 text-left hover:bg-gentian-tint aria-pressed:bg-gentian-tint aria-pressed:font-semibold aria-pressed:text-gentian'
+    'flex w-full items-center justify-between gap-2 rounded-control px-3 py-2 text-left hover:bg-violet-tint aria-pressed:bg-violet-tint aria-pressed:font-semibold aria-pressed:text-violet'
   const total = list?.categories.reduce((sum, category) => sum + category.count, 0)
   const rows = [{ name: '', count: total }, ...(list?.categories ?? [])]
   const [isOpen, setIsOpen] = useState(false)
@@ -210,7 +210,7 @@ function Filters({ list, filters, onChange }: FiltersProps) {
             <label key={name} className="flex min-h-10 items-center gap-3">
               <input
                 type="checkbox"
-                className="size-5 accent-gentian"
+                className="size-5 accent-violet"
                 checked={isOn}
                 onChange={() => onChange(name, isOn ? '' : '1')}
               />
@@ -249,7 +249,7 @@ export function Shop() {
     )
 
   const band = (
-    <div className="on-dark bg-gentian-dark text-surface">
+    <div className="on-dark bg-violet-dark text-surface">
       <div className="mx-auto max-w-[1200px] px-4 py-8">
         <h1 className="mb-4 text-title">Find your medicine</h1>
         <SearchBox value={filters.q} onSearch={(q) => setFilter('q', q)} />

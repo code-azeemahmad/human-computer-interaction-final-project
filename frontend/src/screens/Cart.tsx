@@ -26,7 +26,7 @@ function Line({ line }: { line: CartLine }) {
         {medicine ? (
           <Link
             to={`/medicines/${medicine.slug}`}
-            className="font-semibold text-gentian underline underline-offset-4"
+            className="font-semibold text-violet underline underline-offset-4"
           >
             {name}
           </Link>

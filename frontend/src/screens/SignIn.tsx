@@ -1,11 +1,12 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { type FormEvent, useRef, useState } from 'react'
+import { type FormEvent, useState } from 'react'
 import { Navigate, useNavigate, useSearchParams } from 'react-router'
 import { Button } from '../components/Button'
 import { Field } from '../components/Field'
 import { Screen } from '../components/Screen'
 import { Alert } from '../components/States'
 import { api, ApiError } from '../lib/api'
+import { useFocusOnError } from '../lib/focus'
 import { safeNext, useUser } from '../lib/session'
 import type { User } from '../lib/types'
 
@@ -22,7 +23,6 @@ export function SignIn() {
   const { data: user } = useUser()
   const queryClient = useQueryClient()
   const navigate = useNavigate()
-  const form = useRef<HTMLFormElement>(null)
   const [isNew, setIsNew] = useState(false)
   const [values, setValues] = useState({ name: '', email: '', password: '' })
 
@@ -32,11 +32,8 @@ export function SignIn() {
       await navigate(next ?? homeOf(signedIn), { replace: true })
       queryClient.setQueryData(['me'], signedIn)
     },
-    onError: () =>
-      requestAnimationFrame(() =>
-        form.current?.querySelector<HTMLElement>('[aria-invalid=true]')?.focus(),
-      ),
   })
+  const form = useFocusOnError(enter.error)
 
   if (user && !enter.isSuccess) return <Navigate to={next ?? homeOf(user)} replace />
 
@@ -66,7 +63,7 @@ export function SignIn() {
               key={tab.label}
               type="button"
               aria-pressed={isNew === tab.isNew}
-              className="h-10 rounded-control font-semibold text-ink-soft aria-pressed:bg-surface aria-pressed:text-gentian"
+              className="h-10 rounded-control font-semibold text-ink-soft aria-pressed:bg-surface aria-pressed:text-violet"
               onClick={() => {
                 setIsNew(tab.isNew)
                 enter.reset()

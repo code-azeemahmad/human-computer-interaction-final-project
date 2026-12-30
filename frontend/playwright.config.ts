@@ -4,8 +4,8 @@ import { defineConfig, devices } from '@playwright/test'
 const API_PORT = 8011
 const WEB_PORT = 4183
 const environment = {
-  GENTIAN_DATABASE_URL: 'sqlite:///data/e2e.db',
-  GENTIAN_UPLOAD_DIR: 'data/e2e-prescriptions',
+  FAROOQ_DATABASE_URL: 'sqlite:///data/e2e.db',
+  FAROOQ_UPLOAD_DIR: 'data/e2e-prescriptions',
 }
 
 export default defineConfig({
@@ -27,7 +27,7 @@ export default defineConfig({
     },
     {
       command: `npm run build && npx vite preview --port ${WEB_PORT} --strictPort --bypass-lock`,
-      env: { GENTIAN_API: `http://127.0.0.1:${API_PORT}` },
+      env: { FAROOQ_API: `http://127.0.0.1:${API_PORT}` },
       url: `http://localhost:${WEB_PORT}`,
       timeout: 90_000,
       reuseExistingServer: true,

@@ -19,7 +19,7 @@ export const titlePage = ({ student }) => `
 <section class="title-page" id="s1">
   <p>University of Engineering and Technology, Lahore<br>Department of Computer Science</p>
   <img class="logo" src="../../frontend/public/icon.svg" alt="">
-  <h1>Gentian Pharmacy</h1>
+  <h1>Farooq Pharmacy</h1>
   <p class="subtitle">Front-end design of an online pharmacy</p>
   ${facts([
     ["Course", "CS 301 Intro to HCI, Fall 2026, Session 2024"],
@@ -101,7 +101,7 @@ const FUNCTIONS = [
 export const backEnd = () => `
 <section id="s2">
   <h2>2. Back-end summary and function list</h2>
-  <p>Gentian Pharmacy sells everyday and prescription medicines for home delivery in Lahore. Customers search, order and follow the delivery. A pharmacist checks every prescription before the order is sent. The pharmacy, prices, people and prescriptions are invented.</p>
+  <p>Farooq Pharmacy sells everyday and prescription medicines for home delivery in Lahore. Customers search, order and follow the delivery. A pharmacist checks every prescription before the order is sent. The pharmacy, prices, people and prescriptions are invented.</p>
   ${facts([
     ["Language", "Python 3.12, with the FastAPI framework"],
     [

@@ -47,8 +47,8 @@ const BUTTONS = [
   [/^S5-cancel-dialog/, /^Keep order/, 'S5-placed'],
   [/^S5-cancel-dialog/, /^Cancel order/, 'S5-cancelled'],
   [/^S5/, /^Cancel order/, 'S5-cancel-dialog'],
-  [/^S5-details/, /^Details of order GP-1002/, 'S5-orders'],
-  [/^S5/, /^Details of order GP-1002/, 'S5-details'],
+  [/^S5-details/, /^Details of order FP-1002/, 'S5-orders'],
+  [/^S5/, /^Details of order FP-1002/, 'S5-details'],
   [/^S6-(sign-in|error)/, /^Create account/, 'S6-create-account'],
   [/^S6-create-account/, /^Sign in/, 'S6-sign-in'],
   [/^S6/, /^(Sign in|Create account)/, 'S1-signed-in'],
@@ -59,8 +59,8 @@ const BUTTONS = [
   [/^S7/, /^To check/, 'S7-review'],
   [/^S7/, /^To send/, 'S7-to-send-empty'],
   [/^S7/, /^On the way/, 'S7-on-the-way'],
-  [/^S7-(review|second)/, /^GP-1005/, 'S7-second-order'],
-  [/^S7-second/, /^GP-1004/, 'S7-review'],
+  [/^S7-(review|second)/, /^FP-1005/, 'S7-second-order'],
+  [/^S7-second/, /^FP-1004/, 'S7-review'],
 ]
 
 /** Returns the frame to open, or null when the click changes nothing worth a frame. */

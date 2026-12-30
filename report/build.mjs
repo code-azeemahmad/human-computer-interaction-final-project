@@ -45,7 +45,7 @@ const sections = [
 ];
 const html = `<!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><title>Gentian Pharmacy: HCI project report</title>
+<head><meta charset="utf-8"><title>Farooq Pharmacy: HCI project report</title>
 <link rel="stylesheet" href="../styles.css"></head>
 <body>${sections.map((section) => section(data)).join("")}</body>
 </html>`;

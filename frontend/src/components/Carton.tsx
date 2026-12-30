@@ -74,7 +74,7 @@ export function Carton({ medicine, className }: { medicine: Medicine; className?
   const Shape = SHAPES[medicine.form] ?? Box
   return (
     <svg viewBox="0 0 144 110" className={className} aria-hidden="true">
-      <Shape medicine={medicine} color={COLORS[medicine.category] ?? tokens.color.gentian.value} />
+      <Shape medicine={medicine} color={COLORS[medicine.category] ?? tokens.color.violet.value} />
     </svg>
   )
 }

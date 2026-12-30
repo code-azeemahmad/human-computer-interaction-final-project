@@ -1,6 +1,6 @@
 import { expect, type Page } from '@playwright/test'
 
-export const PASSWORD = 'gentian-demo'
+export const PASSWORD = 'farooq-demo'
 export const PNG = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
   'base64',
@@ -28,7 +28,7 @@ export async function fillCart(page: Page, slug: string, quantity = 1) {
   const medicine = items.find((item: { slug: string }) => item.slug === slug)
   await page.addInitScript(
     // Only on the first page, so the test can still empty the cart.
-    (cart) => localStorage.getItem('gentian-cart') ?? localStorage.setItem('gentian-cart', cart),
+    (cart) => localStorage.getItem('farooq-cart') ?? localStorage.setItem('farooq-cart', cart),
     JSON.stringify([{ medicine_id: medicine.id, quantity }]),
   )
 }

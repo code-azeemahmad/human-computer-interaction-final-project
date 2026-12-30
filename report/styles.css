@@ -13,7 +13,7 @@
   size: A4;
   margin: 18mm 18mm 20mm;
   @bottom-left {
-    content: "Gentian Pharmacy, CS 301 HCI project";
+    content: "Farooq Pharmacy, CS 301 HCI project";
     font: 8.5pt "Atkinson Hyperlegible Next";
     color: #5a556b;
   }

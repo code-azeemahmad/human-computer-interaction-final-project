@@ -7,7 +7,7 @@ const TAG = 'inline-flex items-center gap-1.5 rounded-control px-2.5 py-1 text-s
 const STATUS_LOOK: Record<OrderStatus, string> = {
   awaiting_review: 'bg-iodine-tint text-iodine',
   confirmed: 'bg-success-tint text-success',
-  out_for_delivery: 'bg-gentian-tint text-gentian',
+  out_for_delivery: 'bg-violet-tint text-violet',
   delivered: 'bg-success-tint text-success',
   rejected: 'bg-danger-tint text-danger',
   cancelled: 'bg-page text-ink-soft',

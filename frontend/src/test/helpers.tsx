@@ -41,7 +41,7 @@ export function makeOrder(changes: Partial<Order> = {}): Order {
   return {
     ...delivery,
     id: 7,
-    number: 'GP-1007',
+    number: 'FP-1007',
     status: 'confirmed',
     created_at: '2026-12-29T07:00:00Z',
     customer_name: 'Ayesha Khan',
@@ -119,4 +119,11 @@ export function openApp(path: string) {
 }
 
 export const putInCart = (medicine: Medicine, quantity = 1) =>
-  localStorage.setItem('gentian-cart', JSON.stringify([{ medicine_id: medicine.id, quantity }]))
+  localStorage.setItem('farooq-cart', JSON.stringify([{ medicine_id: medicine.id, quantity }]))
+
+/** The next frame can come before React shows a new error, so focus must not depend on frames. */
+export const runFramesAtOnce = () =>
+  vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
+    callback(0)
+    return 0
+  })
