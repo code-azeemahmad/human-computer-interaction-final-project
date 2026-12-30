@@ -36,6 +36,12 @@ Open http://localhost:5173.
 
 `uv run python -m app.seed --reset` puts the demo data back to its starting point. API documentation is at http://localhost:8000/docs.
 
+## Project page
+
+https://code-azeemahmad.github.io/human-computer-interaction-final-project/
+
+One page with links to the website, design file, report and code. It is `index.html` in this folder, and GitHub Pages updates it after each push to `main`.
+
 ## Live site
 
 https://farooqpharmacy.vercel.app

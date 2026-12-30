@@ -1,6 +1,7 @@
 // Sections 10 and 11: links, work done, sources, tools.
 import {
   LIVE_SITE,
+  PROJECT_PAGE,
   REPOSITORY,
   blank,
   facts,
@@ -13,6 +14,7 @@ export const links = ({ student }) => `
 <section id="s10">
   <h2>10. Links to the design file and code</h2>
   ${facts([
+    ["Project page", link(PROJECT_PAGE)],
     ["Live website", link(LIVE_SITE)],
     [
       "Design file (Figma)",
@@ -63,7 +65,7 @@ export const closing = ({ student }) => `
   ${list([
     "Templates and UI kits: none. All components were made for this project.",
     "Icons: Lucide (ISC licence)",
-    "Typeface: Atkinson Hyperlegible Next, Braille Institute (SIL Open Font License), through Fontsource",
+    "Typefaces: Atkinson Hyperlegible Next, and Public Sans on the project page (SIL Open Font License)",
     "Pictures of medicines, the logo and the sample prescription: drawn for this project",
   ])}
   <h3>Software</h3>
@@ -71,7 +73,7 @@ export const closing = ({ student }) => `
     "Front end: React, React Router, TanStack Query, Tailwind CSS, TypeScript, Vite",
     "Back end: Python, FastAPI, SQLAlchemy, SQLite, argon2-cffi, Uvicorn, uv",
     "Checks: pytest, Ruff, Vitest, Testing Library, Playwright, axe, ESLint, Prettier",
-    "Design file: Figma. Hosting of the live website: Vercel",
+    "Design file: Figma. Hosting: Vercel (website), GitHub Pages (project page)",
   ])}
   <h3>Sources</h3>
   ${list(

@@ -11,7 +11,7 @@
 <style>
 :root{--violet:#4b22b8;--deep:#34158a;--tint:#f1ecff;--rule:#dcd3f3;--ink:#1c1433;--soft:#5b5175;--gut:max(24px,calc((100vw - 1200px)/2))}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:16px/1.5 "Public Sans","Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;color-scheme:light;background:#fff;color:var(--ink);font:16px/1.5 "Public Sans","Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}
 h2{font-size:22px;font-weight:700;line-height:1.25}
 a:focus-visible,button:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
@@ -28,7 +28,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--violet);outline-off
 .hero h1{font-size:clamp(34px,4.6vw,52px);font-weight:700;line-height:1.05;letter-spacing:-.02em}
 .hero p{font-size:clamp(17px,1.7vw,20px);margin-top:14px;line-height:1.4}
 .hero img{display:block;width:100%;height:auto;align-self:start;margin-top:32px;border-radius:8px 8px 0 0;box-shadow:0 0 0 6px var(--deep)}
-@media(max-width:600px){.hero{display:block;height:auto;padding-block:36px}.hero img{display:none}}
+@media(max-width:720px){.hero{display:block;height:auto;padding-top:32px}.hero img{height:clamp(130px,30vw,200px);object-fit:cover;object-position:top;margin-top:28px}}
 </style>
 
 <header class="top">
@@ -45,7 +45,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--violet);outline-off
 </div>
 
 <style>
-main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
 main section{padding-block:36px 48px}
 .form{padding-left:var(--gut);padding-right:56px}
 .form dl{margin-top:16px;border-bottom:1px solid var(--rule)}
@@ -53,7 +53,7 @@ main section{padding-block:36px 48px}
 .form dt{color:var(--soft)}
 .form dd{font-weight:600;text-wrap:pretty}
 
-.links{background:var(--tint);padding-left:48px;padding-right:var(--gut)}
+.links{container-type:inline-size;background:var(--tint);padding-left:48px;padding-right:var(--gut)}
 .links ul{list-style:none;margin-top:16px}
 .links li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:center;padding:18px 0;border-top:1px solid #cfc1f4}
 .links li:last-child{border-bottom:1px solid #cfc1f4}
@@ -62,11 +62,11 @@ main section{padding-block:36px 48px}
 .go{display:flex;align-items:center;justify-content:center;width:142px;min-height:46px;padding:8px 12px;border-radius:6px;background:var(--violet);color:#fff;font-weight:600;text-decoration:none;transition:background .15s}
 .go:hover{background:var(--deep)}
 .go:not([href]){background:none;color:var(--soft);font-weight:400;padding-inline:0;justify-content:flex-end}
-.copy{font:inherit;font-size:15px;font-weight:600;color:var(--violet);background:none;border:0;padding:8px 0;margin-bottom:-8px;min-height:40px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.copy{font:inherit;font-size:15px;font-weight:600;color:var(--violet);background:none;border:0;padding:8px 0;margin-bottom:-8px;min-height:44px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .copy:hover{color:var(--deep)}
 
-@media(max-width:900px){
-  main{grid-template-columns:minmax(0,1fr)}
+@media(max-width:999px){
+  main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
   .form{padding-right:var(--gut);padding-bottom:40px}
   .links{padding-left:var(--gut)}
 }
@@ -75,6 +75,19 @@ main section{padding-block:36px 48px}
   main section{padding-block:28px 32px}
   .form dl div{grid-template-columns:112px minmax(0,1fr);gap:14px}
   .go{width:128px}
+}
+@media(max-width:359px){
+  .form dl div{grid-template-columns:minmax(0,1fr);gap:0}
+}
+/* These follow the width of the links panel, not the window */
+@container (max-width:345px){
+  .links li{grid-template-columns:minmax(0,1fr)}
+  .go{width:100%}
+  .go:not([href]){justify-content:flex-start}
+}
+@container (min-width:780px){
+  .links ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+  .links li:nth-last-child(2){border-bottom:1px solid #cfc1f4}
 }
 </style>
 

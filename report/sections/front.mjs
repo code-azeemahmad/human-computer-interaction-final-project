@@ -1,6 +1,7 @@
 // Sections 1 to 4: title page, back end, users and goals, conceptual model.
 import {
   LIVE_SITE,
+  PROJECT_PAGE,
   REPOSITORY,
   blank,
   facts,
@@ -40,6 +41,7 @@ export const titlePage = ({ student }) => `
       "Option B, front-end code. The same screens are also a clickable design (Option A).",
     ],
     ["Tools", "React and Tailwind CSS for the code, Figma for the design file"],
+    ["Project page", link(PROJECT_PAGE)],
     ["Live website", link(LIVE_SITE)],
     [
       "Figma design",
