@@ -65,7 +65,7 @@ export const closing = ({ student }) => `
   ${list([
     "Templates and UI kits: none. All components were made for this project.",
     "Icons: Lucide (ISC licence)",
-    "Typefaces: Atkinson Hyperlegible Next, and Public Sans on the project page (SIL Open Font License)",
+    "Typefaces: Atkinson Hyperlegible Next, Public Sans (both SIL Open Font License)",
     "Pictures of medicines, the logo and the sample prescription: drawn for this project",
   ])}
   <h3>Software</h3>
