@@ -45,3 +45,10 @@ export const crop = (name, [x, y, w, h], alt) => `
   </div>`;
 
 export const seconds = (value) => `${value.toFixed(2)} s`;
+
+export const REPOSITORY =
+  "https://github.com/code-azeemahmad/human-computer-interaction-final-project";
+export const LIVE_SITE = "https://farooqpharmacy.vercel.app";
+
+export const link = (address, words = address) =>
+  `<a href="${address}">${words}</a>`;

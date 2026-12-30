@@ -1,14 +1,19 @@
 // Sections 10 and 11: links, work done, sources, tools.
-import { blank, facts, list, table } from "../helpers.mjs";
-
-const REPOSITORY =
-  "https://github.com/code-azeemahmad/human-computer-interaction-final-project";
-const link = (address, words = address) => `<a href="${address}">${words}</a>`;
+import {
+  LIVE_SITE,
+  REPOSITORY,
+  blank,
+  facts,
+  link,
+  list,
+  table,
+} from "../helpers.mjs";
 
 export const links = ({ student }) => `
 <section id="s10">
   <h2>10. Links to the design file and code</h2>
   ${facts([
+    ["Live website", link(LIVE_SITE)],
     [
       "Design file (Figma)",
       student.figmaLink
@@ -26,7 +31,8 @@ export const links = ({ student }) => `
     ["Code", link(REPOSITORY)],
   ])}
   <p>Page 1 of the design file has the site map, user flow, design standards and the GOMS comparison. Page 2 has the wireframes. Page 3 has the final screens, with one starting point for the customer and one for the pharmacist.</p>
-  <h3>Run the website</h3>
+  <p>The live website is a demo. New accounts and orders are kept only until its server restarts, and uploads are limited to about 4.5 MB there.</p>
+  <h3>Run the website on a computer</h3>
   <p>You need uv (Python) and Node.js 22 or later. Use two terminals in the project folder.</p>
   <pre>cd backend
 uv sync
@@ -35,7 +41,7 @@ uv run uvicorn --factory app.main:create_app</pre>
   <pre>cd frontend
 npm install
 npm run dev</pre>
-  <p>Then open http://localhost:5173. The password of both demo accounts is <code>farooq-demo</code>.</p>
+  <p>Then open http://localhost:5173. The demo accounts work here and on the live website. The password of both is <code>farooq-demo</code>.</p>
   ${table(
     ["Account", "Email"],
     [
@@ -67,6 +73,7 @@ export const closing = ({ student }) => `
     "Back end: Python, FastAPI, SQLAlchemy, SQLite, argon2-cffi, Uvicorn, uv",
     "Checks: pytest, Ruff, Vitest, Testing Library, Playwright, axe, ESLint, Prettier",
     "Design file: Figma",
+    "Hosting of the live website: Vercel",
   ])}
   <h3>Sources</h3>
   ${list(

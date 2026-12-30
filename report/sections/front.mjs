@@ -1,5 +1,13 @@
 // Sections 1 to 4: title page, back end, users and goals, conceptual model.
-import { blank, facts, list, table } from "../helpers.mjs";
+import {
+  LIVE_SITE,
+  REPOSITORY,
+  blank,
+  facts,
+  link,
+  list,
+  table,
+} from "../helpers.mjs";
 
 const CONTENTS = [
   "Title page",
@@ -32,6 +40,14 @@ export const titlePage = ({ student }) => `
       "Option B, front-end code. The same screens are also a clickable design (Option A).",
     ],
     ["Tools", "React and Tailwind CSS for the code, Figma for the design file"],
+    ["Live website", link(LIVE_SITE)],
+    [
+      "Figma design",
+      student.figmaLink
+        ? link(student.figmaLink)
+        : blank("", "Figma view link"),
+    ],
+    ["Code", link(REPOSITORY)],
   ])}
   <h2 class="plain">Contents</h2>
   <ol class="contents">${CONTENTS.map(
